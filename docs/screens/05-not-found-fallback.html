@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Explicit Missing Artifact Guardrail</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-surface': '#FAFAFA',
+        'light-on-surface': '#09090B',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#09090B',
+        'light-primary': '#18181B',
+        'light-on-primary': '#FAFAFA',
+        'light-secondary': '#F4F4F5',
+        'light-on-secondary': '#27272A',
+        'light-muted': '#F4F4F5',
+        'light-on-muted': '#52525B',
+        'light-accent': '#E4E4E7',
+        'light-on-accent': '#09090B',
+        'light-border': '#E4E4E7',
+        'dark-surface': '#09090B',
+        'dark-on-surface': '#FAFAFA',
+        'dark-surface-card': '#111113',
+        'dark-on-surface-card': '#FAFAFA',
+        'dark-primary': '#FAFAFA',
+        'dark-on-primary': '#09090B',
+        'dark-secondary': '#1C1C1F',
+        'dark-on-secondary': '#E4E4E7',
+        'dark-muted': '#18181B',
+        'dark-on-muted': '#A1A1AA',
+        'dark-accent': '#27272A',
+        'dark-on-accent': '#FAFAFA',
+        'dark-border': '#27272A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['36px', { lineHeight: '43px', letterSpacing: '-0.9px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '31px', letterSpacing: '-0.48px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '25px', letterSpacing: '-0.18px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface text-light-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Top Header -->
+    <header class="border-b border-light-border bg-light-surface">
+      <div class="max-w-5xl mx-auto px-page-margin h-14 flex items-center justify-between gap-gutter-md">
+        <a href="#systems-index" class="font-mono text-mono-md text-light-on-surface hover:opacity-80 transition-opacity duration-state-change">
+          <span data-design-text-token="mono-md">ahmad.hossamo</span>
+        </a>
+        <a href="#systems-index" class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-light-on-muted hover:text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="mono-sm">Systems Index</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Vertically & Horizontally Centered 404 Notice Card -->
+    <main class="flex-1 flex items-center justify-center px-page-margin py-section">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="w-full max-w-xl bg-light-surface-card text-light-on-surface-card border border-light-border rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="flex flex-col items-start gap-gutter-sm">
+          <span data-component-id="badge-status-pending" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-light-secondary text-light-on-secondary border border-light-border font-mono text-mono-sm tabular-nums">
+            <span data-design-text-token="mono-sm">404 · ARTIFACT NOT FOUND</span>
+          </span>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface-card text-balance">
+            Case study route not found
+          </h1>
+
+          <p class="font-body text-body-lg text-light-on-muted max-w-prose text-pretty" data-design-text-token="body-lg">
+            The requested system slug does not match any build-validated case study in this portfolio. Select a verified system below or return to the overview index.
+          </p>
+        </header>
+
+        <hr class="border-t border-light-border">
+
+        <!-- Available Validated Systems -->
+        <section aria-labelledby="validated-systems-heading" class="flex flex-col gap-gutter-sm">
+          <h2 id="validated-systems-heading" class="font-mono text-mono-sm text-light-on-muted" data-design-text-token="mono-sm">
+            AVAILABLE VALIDATED SYSTEMS
+          </h2>
+
+          <nav aria-label="Available Case Studies" class="flex flex-col divide-y divide-light-border border border-light-border rounded overflow-hidden">
+            <a href="#case-study-meawtube" class="px-gutter-md py-3 bg-light-surface-card hover:bg-light-accent flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">MeawTube</span>
+              <span class="font-mono text-mono-sm text-light-on-muted" data-design-text-token="mono-sm">/systems/meawtube →</span>
+            </a>
+
+            <a href="#case-study-job-board" class="px-gutter-md py-3 bg-light-surface-card hover:bg-light-accent flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">AI-Powered Job Board</span>
+              <span class="font-mono text-mono-sm text-light-on-muted" data-design-text-token="mono-sm">/systems/ai-job-board →</span>
+            </a>
+
+            <a href="#case-study-clinewatch" class="px-gutter-md py-3 bg-light-surface-card hover:bg-light-accent flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">ClineWatch</span>
+              <span class="font-mono text-mono-sm text-light-on-muted" data-design-text-token="mono-sm">/systems/clinewatch →</span>
+            </a>
+
+            <a href="#case-study-saas-boilerplate" class="px-gutter-md py-3 bg-light-surface-card hover:bg-light-accent flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Multi-Tenant SaaS Boilerplate</span>
+              <span class="font-mono text-mono-sm text-light-on-muted" data-design-text-token="mono-sm">/systems/multi-tenant-saas →</span>
+            </a>
+          </nav>
+        </section>
+
+        <footer class="pt-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
+          <a href="#systems-index" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:opacity-90">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Return to Systems Index</span>
+          </a>
+        </footer>
+      </article>
+    </main>
+
+  </div>
+
+
+</body></html>

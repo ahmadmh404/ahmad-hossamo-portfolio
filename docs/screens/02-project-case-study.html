@@ -1,0 +1,516 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeawTube — Architectural Case Study Deep Dive</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-surface': '#FAFAFA',
+        'light-on-surface': '#09090B',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#09090B',
+        'light-primary': '#18181B',
+        'light-on-primary': '#FAFAFA',
+        'light-secondary': '#F4F4F5',
+        'light-on-secondary': '#27272A',
+        'light-muted': '#F4F4F5',
+        'light-on-muted': '#52525B',
+        'light-accent': '#E4E4E7',
+        'light-on-accent': '#09090B',
+        'light-border': '#E4E4E7',
+        'dark-surface': '#09090B',
+        'dark-on-surface': '#FAFAFA',
+        'dark-surface-card': '#111113',
+        'dark-on-surface-card': '#FAFAFA',
+        'dark-primary': '#FAFAFA',
+        'dark-on-primary': '#09090B',
+        'dark-secondary': '#1C1C1F',
+        'dark-on-secondary': '#E4E4E7',
+        'dark-muted': '#18181B',
+        'dark-on-muted': '#A1A1AA',
+        'dark-accent': '#27272A',
+        'dark-on-accent': '#FAFAFA',
+        'dark-border': '#27272A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['36px', { lineHeight: '43px', letterSpacing: '-0.9px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '31px', letterSpacing: '-0.48px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '25px', letterSpacing: '-0.18px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface text-light-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sticky Header (visible below lg) -->
+    <header class="lg:hidden sticky top-0 z-30 bg-light-surface border-b border-light-border">
+      <div class="max-w-5xl mx-auto px-page-margin h-14 flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-light-on-surface">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="mono-sm">Systems Index</span>
+        </a>
+        <button id="mobile-menu-open" type="button" aria-label="Open case study navigation" aria-expanded="false" aria-controls="mobile-drawer" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-card text-light-on-surface border border-light-border hover:bg-light-accent">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Sheet -->
+    <div id="mobile-drawer" class="fixed inset-0 z-40 hidden" role="dialog" aria-modal="true" aria-label="Case Study Navigation">
+      <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-light-primary opacity-30"></div>
+      <aside class="fixed top-0 right-0 bottom-0 w-72 bg-light-surface-card border-l border-light-border p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between border-b border-light-border pb-gutter-md">
+          <span class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">MeawTube</span>
+          <button id="mobile-menu-close" type="button" aria-label="Close navigation menu" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface text-light-on-surface border border-light-border hover:bg-light-accent">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <nav class="flex flex-col gap-gutter-md">
+          <a href="#inspection-panel" class="mobile-nav-link font-body text-body-lg text-light-on-surface py-1" data-design-text-token="body-lg">System Inspection</a>
+          <a href="#problem" class="mobile-nav-link font-body text-body-lg text-light-on-surface py-1" data-design-text-token="body-lg">Problem &amp; Context</a>
+          <a href="#decisions" class="mobile-nav-link font-body text-body-lg text-light-on-surface py-1" data-design-text-token="body-lg">Architecture Decisions</a>
+          <a href="#mitigations" class="mobile-nav-link font-body text-body-lg text-light-on-surface py-1" data-design-text-token="body-lg">Failure Modes</a>
+        </nav>
+      </aside>
+    </div>
+
+    <!-- Split-Pane Documentation Shell (matching Screen 01A) -->
+    <div id="top" class="flex-1 w-full max-w-5xl mx-auto px-page-margin py-gutter-xl lg:py-section grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-gutter-xl items-start">
+
+      <!-- Left Sticky Context & Artifact Rail -->
+      <aside class="lg:sticky lg:top-8 flex flex-col gap-gutter-lg bg-light-surface-card border border-light-border rounded-md p-gutter-lg">
+        <a href="#systems-index" class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-light-on-muted hover:text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="mono-sm">Back to Systems Index</span>
+        </a>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-mono-sm text-light-on-muted" data-design-text-token="mono-sm">CASE STUDY · 01</span>
+            <span data-component-id="badge-status-live" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-light-primary text-light-on-primary font-mono text-mono-sm" data-design-text-token="mono-sm">
+              Live
+            </span>
+          </div>
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+            MeawTube
+          </h2>
+          <p class="font-body text-body-md text-light-on-muted text-pretty" data-design-text-token="body-md">
+            Async video-processing &amp; AI metadata pipeline with durable background queues.
+          </p>
+        </div>
+
+        <!-- Verified Stack Pills -->
+        <div class="flex flex-wrap gap-1.5">
+          <span data-component-id="badge-stack" data-component-type="badge" data-component-variant="stack" class="px-2 py-0.5 rounded-sm bg-light-secondary text-light-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">Next.js</span>
+          <span data-component-id="badge-stack" data-component-type="badge" data-component-variant="stack" class="px-2 py-0.5 rounded-sm bg-light-secondary text-light-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">Inngest</span>
+          <span data-component-id="badge-stack" data-component-type="badge" data-component-variant="stack" class="px-2 py-0.5 rounded-sm bg-light-secondary text-light-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">tRPC</span>
+          <span data-component-id="badge-stack" data-component-type="badge" data-component-variant="stack" class="px-2 py-0.5 rounded-sm bg-light-secondary text-light-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">Upstash</span>
+          <span data-component-id="badge-stack" data-component-type="badge" data-component-variant="stack" class="px-2 py-0.5 rounded-sm bg-light-secondary text-light-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">Google GenAI</span>
+        </div>
+
+        <!-- Artifact Action Triggers -->
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="#live-deployment" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:opacity-90">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+            <span data-design-text-token="label-lg">Open Live Demo</span>
+          </a>
+
+          <span role="status" aria-label="Repository link pending" class="w-full inline-flex items-center justify-center gap-gutter-sm px-3.5 py-2 rounded bg-light-secondary text-light-on-muted border border-light-border font-mono text-mono-sm cursor-not-allowed" data-design-text-token="mono-sm">
+            Repo Pending
+          </span>
+        </div>
+
+        <hr class="border-t border-light-border">
+
+        <!-- Section Jump Links -->
+        <nav aria-label="On this page" class="hidden lg:flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-light-on-muted pb-1" data-design-text-token="mono-sm">ON THIS PAGE</span>
+          <a href="#inspection-panel" class="font-body text-body-md text-light-on-surface hover:underline py-0.5" data-design-text-token="body-md">System Inspection</a>
+          <a href="#problem" class="font-body text-body-md text-light-on-muted hover:text-light-on-surface py-0.5" data-design-text-token="body-md">Problem &amp; Context</a>
+          <a href="#decisions" class="font-body text-body-md text-light-on-muted hover:text-light-on-surface py-0.5" data-design-text-token="body-md">Architecture Decisions</a>
+          <a href="#mitigations" class="font-body text-body-md text-light-on-muted hover:text-light-on-surface py-0.5" data-design-text-token="body-md">Failure Modes &amp; Mitigations</a>
+        </nav>
+
+        <hr class="border-t border-light-border">
+
+        <button type="button" data-copy-email="ahmadhossamo789@gmail.com" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-3 py-1.5 rounded bg-light-surface text-light-on-surface border border-light-border font-mono text-mono-sm hover:bg-light-accent">
+          <span class="material-symbols-outlined text-[15px]" data-copy-icon aria-hidden="true">content_copy</span>
+          <span data-design-text-token="mono-sm" data-copy-label>Copy Email</span>
+        </button>
+      </aside>
+
+      <!-- Right Documentation Article Column -->
+      <main class="flex flex-col gap-section min-w-0">
+
+        <!-- Breadcrumb & Article Header -->
+        <header class="flex flex-col gap-gutter-sm">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-mono text-mono-sm text-light-on-muted">
+            <a href="#systems-index" class="hover:text-light-on-surface" data-design-text-token="mono-sm">Systems Index</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-light-on-surface" data-design-text-token="mono-sm">meawtube</span>
+          </nav>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+            MeawTube Architecture
+          </h1>
+
+          <p class="font-body text-body-lg text-light-on-muted max-w-prose text-pretty" data-design-text-token="body-lg">
+            Decoupling media ingestion from AI transcription and metadata generation using durable background workflows, verified webhooks, and Redis rate-limiting.
+          </p>
+        </header>
+
+        <!-- Interactive System Inspection Panel -->
+        <section id="inspection-panel" aria-labelledby="inspection-heading" class="bg-light-surface-card border border-light-border rounded-md overflow-hidden">
+          <div class="border-b border-light-border px-gutter-lg pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 id="inspection-heading" class="sr-only">Interactive System Inspection</h2>
+            <div role="tablist" aria-label="System Inspection Views" class="flex flex-wrap items-center gap-gutter-sm -mb-px">
+              <button type="button" role="tab" id="tab-diagram" aria-selected="true" aria-controls="panel-diagram" data-tab-target="panel-diagram" class="px-3 py-2 border-b-2 border-light-primary font-label text-label-lg text-light-on-surface">
+                <span data-design-text-token="label-lg">System Flow Diagram</span>
+              </button>
+              <button type="button" role="tab" id="tab-tradeoffs" aria-selected="false" aria-controls="panel-tradeoffs" data-tab-target="panel-tradeoffs" class="px-3 py-2 border-b-2 border-transparent font-label text-label-lg text-light-on-muted hover:text-light-on-surface">
+                <span data-design-text-token="label-lg">Trade-Offs &amp; Failure Modes</span>
+              </button>
+              <button type="button" role="tab" id="tab-code" aria-selected="false" aria-controls="panel-code" data-tab-target="panel-code" class="px-3 py-2 border-b-2 border-transparent font-label text-label-lg text-light-on-muted hover:text-light-on-surface">
+                <span data-design-text-token="label-lg">Implementation Snippet</span>
+              </button>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-muted pb-2" data-design-text-token="mono-sm">Static Snapshot · Zero Runtime Calls</span>
+          </div>
+
+          <!-- Tab Panel 1: System Flow Diagram (Active) -->
+          <div id="panel-diagram" role="tabpanel" aria-labelledby="tab-diagram" class="p-gutter-lg flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-mono-sm text-light-on-muted" data-design-text-token="mono-sm">
+                Click any node to inspect its data contract and failure handling:
+              </span>
+            </div>
+
+            <!-- Bounded Horizontal Flow Container -->
+            <div class="w-full overflow-x-auto pb-2">
+              <div class="inline-flex items-center gap-gutter-sm min-w-max">
+                <button type="button" data-flow-node="client" class="flow-node-btn text-left p-gutter-md rounded border-2 border-light-primary bg-light-secondary flex flex-col gap-1 min-w-[140px] transition-colors duration-state-change">
+                  <span class="font-mono text-mono-sm text-light-on-muted" data-design-text-token="mono-sm">CLIENT</span>
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Client Upload</span>
+                </button>
+
+                <span class="material-symbols-outlined text-[18px] text-light-on-muted" aria-hidden="true">arrow_forward</span>
+
+                <button type="button" data-flow-node="api" class="flow-node-btn text-left p-gutter-md rounded border border-light-border bg-light-surface hover:bg-light-secondary flex flex-col gap-1 min-w-[140px] transition-colors duration-state-change">
+                  <span class="font-mono text-mono-sm text-light-on-muted" data-design-text-token="mono-sm">API</span>
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">tRPC Mutation</span>
+                </button>
+
+                <span class="material-symbols-outlined text-[18px] text-light-on-muted" aria-hidden="true">arrow_forward</span>
+
+                <button type="button" data-flow-node="queue" class="flow-node-btn text-left p-gutter-md rounded border border-light-border bg-light-surface hover:bg-light-secondary flex flex-col gap-1 min-w-[140px] transition-colors duration-state-change">
+                  <span class="font-mono text-mono-sm text-light-on-muted" data-design-text-token="mono-sm">QUEUE</span>
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Inngest Queue</span>
+                </button>
+
+                <span class="material-symbols-outlined text-[18px] text-light-on-muted" aria-hidden="true">arrow_forward</span>
+
+                <button type="button" data-flow-node="ai" class="flow-node-btn text-left p-gutter-md rounded border border-light-border bg-light-surface hover:bg-light-secondary flex flex-col gap-1 min-w-[156px] transition-colors duration-state-change">
+                  <span class="font-mono text-mono-sm text-light-on-muted" data-design-text-token="mono-sm">AI WORKER</span>
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Google GenAI</span>
+                </button>
+
+                <span class="material-symbols-outlined text-[18px] text-light-on-muted" aria-hidden="true">arrow_forward</span>
+
+                <button type="button" data-flow-node="db" class="flow-node-btn text-left p-gutter-md rounded border border-light-border bg-light-surface hover:bg-light-secondary flex flex-col gap-1 min-w-[156px] transition-colors duration-state-change">
+                  <span class="font-mono text-mono-sm text-light-on-muted" data-design-text-token="mono-sm">DB &amp; CACHE</span>
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Postgres + Upstash</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Selected Node Detail Callout -->
+            <div class="bg-light-muted border border-light-border rounded p-gutter-md flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-2">
+                <span id="flow-detail-layer" class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">LAYER: CLIENT · Client Upload</span>
+              </div>
+              <p id="flow-detail-text" class="font-body text-body-md text-light-on-muted max-w-prose" data-design-text-token="body-md">
+                Requests a signed presigned upload URL and streams video bytes directly to object storage—bypassing serverless payload limits.
+              </p>
+            </div>
+          </div>
+
+          <!-- Tab Panel 2: Trade-Offs & Failure Modes (Hidden by default) -->
+          <div id="panel-tradeoffs" role="tabpanel" aria-labelledby="tab-tradeoffs" class="hidden p-gutter-lg flex flex-col gap-gutter-md">
+            <article class="border border-light-border rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-on-muted" data-design-text-token="mono-sm">DECISION 01</span>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
+                Inngest async background queue over synchronous API route
+              </h3>
+              <p class="font-body text-body-md text-light-on-muted max-w-prose" data-design-text-token="body-md">
+                Video transcoding and LLM title/description generation exceed standard 10s–60s serverless execution windows. Offloading steps to durable Inngest functions enables automatic exponential backoff per step.
+              </p>
+              <div class="pt-1">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-light-secondary text-light-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">
+                  Prevents: Vercel serverless timeout during LLM generation
+                </span>
+              </div>
+            </article>
+
+            <article class="border border-light-border rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-on-muted" data-design-text-token="mono-sm">DECISION 02</span>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
+                Upstash Redis sliding-window rate limiter &amp; webhook idempotency keys
+              </h3>
+              <p class="font-body text-body-md text-light-on-muted max-w-prose" data-design-text-token="body-md">
+                External transcoding webhooks can fire duplicate delivery events. Storing processed event IDs in Redis with a short TTL guarantees exactly-once database state transitions.
+              </p>
+              <div class="pt-1">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-light-secondary text-light-on-secondary font-mono text-mono-sm" data-design-text-token="mono-sm">
+                  Prevents: Duplicate AI jobs &amp; API quota exhaustion
+                </span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Tab Panel 3: Implementation Snippet (Hidden by default) -->
+          <div id="panel-code" role="tabpanel" aria-labelledby="tab-code" class="hidden p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-mono-sm text-light-on-muted" data-design-text-token="mono-sm">inngest/functions/generate-metadata.ts</span>
+            </div>
+            <div class="w-full overflow-x-auto bg-light-muted border border-light-border rounded p-gutter-md">
+              <pre class="font-mono text-mono-md text-light-on-surface leading-relaxed"><code>export const generateVideoMetadata = inngest.createFunction(
+  { id: &#34;video-ai-metadata&#34;, retries: 3 },
+  { event: &#34;video/transcode.completed&#34; },
+  async ({ event, step }) =&gt; {
+    const transcript = await step.run(&#34;fetch-transcript&#34;, async () =&gt; {
+      return getValidatedTranscript(event.data.videoId);
+    });
+
+    const metadata = await step.run(&#34;genai-summarize&#34;, async () =&gt; {
+      return generateStructuredSummary(transcript);
+    });
+
+    await step.run(&#34;persist-metadata&#34;, async () =&gt; {
+      return db.updateVideo(event.data.videoId, metadata);
+    });
+  }
+);</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <hr class="border-t border-light-border">
+
+        <!-- Technical Prose Sections -->
+        <section id="problem" aria-labelledby="problem-heading" class="flex flex-col gap-gutter-sm">
+          <h2 id="problem-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+            Problem &amp; Context
+          </h2>
+          <p class="font-body text-body-lg text-light-on-surface max-w-prose text-pretty" data-design-text-token="body-lg">
+            Processing uploaded video streams and generating structured titles, tags, and chapter summaries via Google GenAI cannot safely happen inside a single HTTP request. Transient upstream rate limits, cold starts, or client disconnects leave database records in an inconsistent state.
+          </p>
+        </section>
+
+        <section id="decisions" aria-labelledby="decisions-heading" class="flex flex-col gap-gutter-sm">
+          <h2 id="decisions-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+            Architecture Decisions
+          </h2>
+          <p class="font-body text-body-lg text-light-on-surface max-w-prose text-pretty" data-design-text-token="body-lg">
+            Every mutation is validated at the tRPC boundary with Zod before emitting an Inngest event. Each stage—transcript retrieval, LLM inference, and Postgres persistence—runs as an isolated durable step so partial failures resume from the last completed checkpoint rather than re-running expensive AI calls.
+          </p>
+        </section>
+
+        <section id="mitigations" aria-labelledby="mitigations-heading" class="flex flex-col gap-gutter-sm">
+          <h2 id="mitigations-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+            Failure Modes &amp; Mitigations
+          </h2>
+          <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-muted max-w-prose list-disc list-inside">
+            <li data-design-text-token="body-md">Signed webhook verification rejects unauthenticated callbacks before touching the queue.</li>
+            <li data-design-text-token="body-md">Upstash Redis sliding-window limits protect downstream GenAI quotas under burst uploads.</li>
+            <li data-design-text-token="body-md">Explicit state transitions mark incomplete jobs rather than exposing partial metadata to viewers.</li>
+          </ul>
+        </section>
+
+        <hr class="border-t border-light-border">
+
+        <!-- Next Case Study Footer Navigation -->
+        <a href="#case-study-job-board" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-card text-light-on-surface-card border border-light-border rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md transition-colors duration-state-change hover:bg-light-secondary">
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-mono-sm text-light-on-muted" data-design-text-token="mono-sm">Next System</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface-card" data-design-text-token="headline-sm">
+              AI-Powered Job Board →
+            </h3>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-muted hidden sm:inline" data-design-text-token="mono-sm">
+            Async Resume Parsing
+          </span>
+        </a>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      // Tab switching
+      var tabButtons = document.querySelectorAll('[role="tab"]');
+      var tabPanels = document.querySelectorAll('[role="tabpanel"]');
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-tab-target');
+          tabButtons.forEach(function (b) {
+            b.setAttribute('aria-selected', 'false');
+            b.classList.remove('border-light-primary', 'text-light-on-surface');
+            b.classList.add('border-transparent', 'text-light-on-muted');
+          });
+          btn.setAttribute('aria-selected', 'true');
+          btn.classList.add('border-light-primary', 'text-light-on-surface');
+          btn.classList.remove('border-transparent', 'text-light-on-muted');
+
+          tabPanels.forEach(function (panel) {
+            if (panel.id === targetId) {
+              panel.classList.remove('hidden');
+            } else {
+              panel.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // Interactive Flow Node selection
+      var nodeDetails = {
+        client: {
+          layer: 'LAYER: CLIENT · Client Upload',
+          text: 'Requests a signed presigned upload URL and streams video bytes directly to object storage—bypassing serverless payload limits.'
+        },
+        api: {
+          layer: 'LAYER: API · tRPC Mutation',
+          text: 'Validates payload schema with Zod, enforces Upstash sliding-window rate limits, and emits a durable event to Inngest.'
+        },
+        queue: {
+          layer: 'LAYER: QUEUE · Inngest Queue',
+          text: 'Orchestrates multi-step background execution with automatic exponential backoff and per-step memoization.'
+        },
+        ai: {
+          layer: 'LAYER: AI WORKER · Google GenAI',
+          text: 'Processes video transcripts into structured JSON titles, tags, and chapter summaries with schema-validated output parsing.'
+        },
+        db: {
+          layer: 'LAYER: DB & CACHE · Postgres + Upstash',
+          text: 'Commits idempotent metadata updates to Postgres and invalidates cached video read queries in Upstash Redis.'
+        }
+      };
+
+      var flowButtons = document.querySelectorAll('.flow-node-btn');
+      var detailLayer = document.getElementById('flow-detail-layer');
+      var detailText = document.getElementById('flow-detail-text');
+      flowButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-flow-node');
+          flowButtons.forEach(function (b) {
+            b.classList.remove('border-2', 'border-light-primary', 'bg-light-secondary');
+            b.classList.add('border', 'border-light-border', 'bg-light-surface');
+          });
+          btn.classList.add('border-2', 'border-light-primary', 'bg-light-secondary');
+          btn.classList.remove('border', 'border-light-border', 'bg-light-surface');
+          if (nodeDetails[key] && detailLayer && detailText) {
+            detailLayer.textContent = nodeDetails[key].layer;
+            detailText.textContent = nodeDetails[key].text;
+          }
+        });
+      });
+
+      // Email copy
+      var copyButtons = document.querySelectorAll('[data-copy-email]');
+      copyButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var email = btn.getAttribute('data-copy-email');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).catch(function () {});
+          }
+          var icon = btn.querySelector('[data-copy-icon]');
+          var label = btn.querySelector('[data-copy-label]');
+          var original = label ? label.textContent : '';
+          if (icon) icon.textContent = 'check';
+          if (label) label.textContent = 'Copied';
+          setTimeout(function () {
+            if (icon) icon.textContent = 'content_copy';
+            if (label) label.textContent = original;
+          }, 2000);
+        });
+      });
+
+      // Mobile drawer
+      var openBtn = document.getElementById('mobile-menu-open');
+      var closeBtn = document.getElementById('mobile-menu-close');
+      var drawer = document.getElementById('mobile-drawer');
+      var backdrop = document.getElementById('mobile-drawer-backdrop');
+      var navLinks = document.querySelectorAll('.mobile-nav-link');
+      function closeDrawer() {
+        if (!drawer || !openBtn) return;
+        drawer.classList.add('hidden');
+        openBtn.setAttribute('aria-expanded', 'false');
+      }
+      if (openBtn) openBtn.addEventListener('click', function () {
+        drawer.classList.remove('hidden');
+        openBtn.setAttribute('aria-expanded', 'true');
+      });
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+      navLinks.forEach(function (link) { link.addEventListener('click', closeDrawer); });
+    })();
+  </script>
+
+
+</body></html>

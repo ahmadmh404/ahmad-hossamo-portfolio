@@ -1,39 +1,55 @@
 @import "tailwindcss";
 
 :root {
-  --background: #FAFAFA;
-  --foreground: #09090B;
-  --card: #FFFFFF;
-  --card-foreground: #09090B;
-  --primary: #18181B;
-  --primary-foreground: #FAFAFA;
-  --secondary: #F4F4F5;
-  --secondary-foreground: #27272A;
-  --muted: #F4F4F5;
-  --muted-foreground: #52525B;
-  --accent: #E4E4E7;
-  --accent-foreground: #09090B;
-  --border: #E4E4E7;
-  --destructive: #B91C1C;
-  --destructive-foreground: #FAFAFA;
+  --background: #fafafa;
+  --foreground: #09090b;
+  --card: #ffffff;
+  --card-foreground: #09090b;
+  --primary: #18181b;
+  --primary-foreground: #fafafa;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #27272a;
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
+  --accent: #e4e4e7;
+  --accent-foreground: #09090b;
+  --border: #e4e4e7;
+  --destructive: #b91c1c;
+  --destructive-foreground: #fafafa;
+
+  /* Shell spacing tokens (from docs/anchor.html) */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  /* Shell border radius tokens */
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
 }
 
 .dark {
-  --background: #09090B;
-  --foreground: #FAFAFA;
+  --background: #09090b;
+  --foreground: #fafafa;
   --card: #111113;
-  --card-foreground: #FAFAFA;
-  --primary: #FAFAFA;
-  --primary-foreground: #09090B;
-  --secondary: #1C1C1F;
-  --secondary-foreground: #E4E4E7;
-  --muted: #18181B;
-  --muted-foreground: #A1A1AA;
-  --accent: #27272A;
-  --accent-foreground: #FAFAFA;
-  --border: #27272A;
-  --destructive: #EF4444;
-  --destructive-foreground: #FAFAFA;
+  --card-foreground: #fafafa;
+  --primary: #fafafa;
+  --primary-foreground: #09090b;
+  --secondary: #1c1c1f;
+  --secondary-foreground: #e4e4e7;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --accent: #27272a;
+  --accent-foreground: #fafafa;
+  --border: #27272a;
+  --destructive: #ef4444;
+  --destructive-foreground: #fafafa;
 }
 
 @theme inline {
@@ -54,6 +70,51 @@
   --color-destructive-foreground: var(--destructive-foreground);
   --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains-mono);
+  --font-material-symbols: "Material Symbols Outlined";
+  --spacing-gutter-xs: var(--spacing-gutter-xs);
+  --spacing-gutter-sm: var(--spacing-gutter-sm);
+  --spacing-gutter-md: var(--spacing-gutter-md);
+  --spacing-gutter-lg: var(--spacing-gutter-lg);
+  --spacing-gutter-xl: var(--spacing-gutter-xl);
+  --spacing-section: var(--spacing-section);
+  --spacing-page-margin: var(--spacing-page-margin);
+  --radius-sm: var(--radius-sm);
+  --radius: var(--radius);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-full: var(--radius-full);
+  --font-size-headline-lg: 36px;
+  --line-height-headline-lg: 43px;
+  --letter-spacing-headline-lg: -0.9px;
+  --font-weight-headline-lg: 600;
+  --font-size-headline-lg-mobile: 28px;
+  --line-height-headline-lg-mobile: 34px;
+  --letter-spacing-headline-lg-mobile: -0.5px;
+  --font-weight-headline-lg-mobile: 600;
+  --font-size-headline-md: 24px;
+  --line-height-headline-md: 31px;
+  --letter-spacing-headline-md: -0.48px;
+  --font-weight-headline-md: 600;
+  --font-size-headline-sm: 18px;
+  --line-height-headline-sm: 25px;
+  --letter-spacing-headline-sm: -0.18px;
+  --font-weight-headline-sm: 500;
+  --font-size-body-lg: 16px;
+  --line-height-body-lg: 26px;
+  --font-weight-body-lg: 400;
+  --font-size-body-md: 14px;
+  --line-height-body-md: 22px;
+  --font-weight-body-md: 400;
+  --font-size-label-lg: 14px;
+  --line-height-label-lg: 20px;
+  --letter-spacing-label-lg: 0px;
+  --font-weight-label-lg: 500;
+  --font-size-mono-sm: 13px;
+  --line-height-mono-sm: 20px;
+  --font-weight-mono-sm: 400;
+  --font-size-mono-md: 14px;
+  --line-height-mono-md: 22px;
+  --font-weight-mono-md: 400;
 }
 
 body {
