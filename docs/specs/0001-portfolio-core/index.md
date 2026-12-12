@@ -1,7 +1,7 @@
 # 0001. Portfolio Core (Slice 1)
 
 **Date**: 2026-12-11
-**Status**: Proposed
+**Status**: In Progress
 
 ## Summary
 

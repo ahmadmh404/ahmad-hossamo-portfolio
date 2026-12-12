@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import * as React from "react";
 import { cn } from "@/lib/utils";
 import type { EngineerProfileHero } from "@/types";
 
@@ -10,9 +7,16 @@ interface CopyEmailButtonProps {
 }
 
 function CopyEmailButton({ className }: CopyEmailButtonProps) {
+  // TODO(spec 0005): wire real clipboard copy + "Copied" confirmation here.
+  // Until then the button is intentionally disabled so it never misleads
+  // visitors into expecting a copy that does not happen.
   return (
     <button
       type="button"
+      aria-disabled="true"
+      data-copy-disabled
+      title="Copy email will be wired in spec 0005 (Contact actions)."
+      disabled
       className={cn(
         "w-full inline-flex items-center justify-center gap-gutter-sm px-3.5 py-2 rounded bg-secondary text-secondary-foreground border border-border font-label text-label-lg transition-colors hover:bg-accent hover:text-accent-foreground",
         className

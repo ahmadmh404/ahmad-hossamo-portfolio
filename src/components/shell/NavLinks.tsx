@@ -1,9 +1,6 @@
-"use client";
-
 import Link from "next/link";
-import * as React from "react";
 import { cn } from "@/lib/utils";
-import { NavItem } from "./nav";
+import type { NavItem } from "./nav";
 
 function NavLink({ item, className }: { item: NavItem; className?: string }) {
   if (item.type === "badge") {
@@ -37,7 +34,7 @@ function NavLink({ item, className }: { item: NavItem; className?: string }) {
 
   return (
     <Link
-      href={item.href!}
+      href={item.href}
       className={cn(
         "font-body text-body-md text-foreground hover:underline",
         className,

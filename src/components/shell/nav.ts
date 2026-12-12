@@ -1,46 +1,60 @@
-import type { EngineerProfileHero } from "@/types";
+import type { ArtifactLink, EngineerProfileHero } from "@/types";
 
-export interface NavItem {
-  type: "link" | "badge";
-  href?: string;
+export interface NavLinkItem {
+  type: "link";
+  href: string;
   label: string;
   external?: boolean;
-  state?: "available" | "pending" | "private";
+}
+
+export interface NavBadgeItem {
+  type: "badge";
+  label: string;
+  state: "pending" | "private";
+}
+
+export type NavItem = NavLinkItem | NavBadgeItem;
+
+/**
+ * Artifact-First invariant: `url` is non-null iff `state === "available"`.
+ * TypeScript cannot infer this from the ArtifactLink shape alone, so an
+ * explicit type guard narrows an available link to a readable `url`.
+ */
+export function isAvailableLink(
+  link: ArtifactLink,
+): link is { url: string; state: "available" } {
+  return link.state === "available";
+}
+
+function artifactBadge(
+  label: string,
+  state: "pending" | "private",
+): NavBadgeItem {
+  return { type: "badge", label, state };
 }
 
 export function getNavItems(profile: EngineerProfileHero): NavItem[] {
-  const artifactBadge = (label: string, state: "pending" | "private"): NavItem => ({
-    type: "badge",
-    label,
-    state,
-  });
-
-  return [
+  const items: NavItem[] = [
     { type: "link", href: "/", label: "Overview" },
     { type: "link", href: "/experience", label: "Experience" },
     { type: "link", href: "/#systems", label: "Systems" },
     { type: "link", href: "/resume", label: "Resume" },
-    profile.github.state === "available"
-      ? {
-          type: "link",
-          href: profile.github.url!,
-          label: "GitHub",
-          external: true,
-        }
-      : artifactBadge(
-          `GitHub · ${profile.github.state === "pending" ? "Pending" : "Private Repo"}`,
-          profile.github.state,
-        ),
-    profile.linkedin.state === "available"
-      ? {
-          type: "link",
-          href: profile.linkedin.url!,
-          label: "LinkedIn",
-          external: true,
-        }
-      : artifactBadge(
-          `LinkedIn · ${profile.linkedin.state === "pending" ? "Pending" : "Private Repo"}`,
-          profile.linkedin.state,
-        ),
   ];
+
+  const appendLinkOrBadge = (link: ArtifactLink, label: string): void => {
+    if (isAvailableLink(link)) {
+      items.push({ type: "link", href: link.url, label, external: true });
+      return;
+    }
+    if (link.state === "pending") {
+      items.push(artifactBadge(`${label} · Pending`, "pending"));
+      return;
+    }
+    items.push(artifactBadge(`${label} · Private Repo`, "private"));
+  };
+
+  appendLinkOrBadge(profile.github, "GitHub");
+  appendLinkOrBadge(profile.linkedin, "LinkedIn");
+
+  return items;
 }

@@ -109,7 +109,7 @@ export function MobileDrawer({
             return (
               <Link
                 key={index}
-                href={item.href!}
+                href={item.href}
                 onClick={onClose}
                 className="font-body text-body-lg text-foreground py-1"
               >
