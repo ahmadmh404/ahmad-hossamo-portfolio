@@ -17,9 +17,9 @@ Home becomes your scanning surface: who you are, what you built, where you worke
 
 **Acceptance criteria**:
 
-1. **AC-1**: Home at `/` renders the hero from profile data (handle in mono type, full name, headline, location, summary prose), with the GitHub and LinkedIn links from child spec 0004, an internal resume page link to `/resume`, and the copy email button from child spec 0005.
-2. **AC-2**: Home shows one project index card per case study, in data order, each with its architecture hook, stack tags, demo and repo links, and a working link to its case study page. The project section carries the anchor id `systems`, so the Systems navigation link lands there.
-3. **AC-3**: Home shows a compact experience list (role, organization, period, kind label, summary) and one education line (degree, institution, graduation year), all from the data layer.
+1. **AC-1**: Home at `/` renders the hero from profile data (handle in mono type, full name, headline, location, summary prose), with the GitHub and LinkedIn links from child spec 0004, an internal resume page link to `/resume`, and the copy email button from child spec 0005. The hero on home is the rail profile block from the shell, with no second hero block in the main column. For step 3 the rail summary text is the short screen sentence "Building asynchronous LLM pipelines, durable background queues, and type-safe backend systems." used as the summaryProse value, with headline wording unchanged from data.
+2. **AC-2**: Home shows one project index card per case study, in data order, each with its architecture hook, at most five short core stack labels per card, shortened and deduped from verifiedStack in data order in the data layer derivation, demo and repo links, and a working link to its case study page labeled Inspect Architecture in the card title row, targeting `/systems/<slug>` from data. The project section carries the anchor id `systems`, so the home jump link to `#systems` lands there.
+3. **AC-3**: Home shows a compact experience list (role heading joining role and organization with a middle dot separator where organization exists, period, summary) and one education line (degree, institution, graduation year), all from the data layer. Kind label and a separate organization line appear only on the experience page in step 4.
 4. **AC-4**: The experience page at `/experience` renders the timeline intro, then every experience entry in data order with its full architectural highlights and verified artifact chips, then the education block. Each chip links to a real case study page.
 5. **AC-5**: No page in this child shows skill bars, star ratings, percentage scores, invented metrics, or testimonials.
 6. **AC-6**: Both pages match their screen images (`docs/screens/01-engineering-overview.png` and `docs/screens/03-experience-timeline.png`) under screenshot comparison, and neither page scrolls sideways at 375px wide.
@@ -38,27 +38,29 @@ Inline rationale: home and timeline are two readings of one record. Home condens
 
 **API surface**:
 
-| Route | Reads | Interactive leaves |
-|---|---|---|
-| `/` | profile, education, experience entries, case study index fields | copy email button (child 0005), artifact links (child 0004) |
-| `/experience` | timeline intro, experience entries, education | artifact chips are plain links to case study routes |
+| Route         | Reads                                                           | Interactive leaves                                          |
+| ------------- | --------------------------------------------------------------- | ----------------------------------------------------------- |
+| `/`           | profile, education, experience entries, case study index fields | copy email button (child 0005), artifact links (child 0004) |
+| `/experience` | timeline intro, experience entries, education                   | artifact chips are plain links to case study routes         |
 
 **Value sourcing**:
 
-| Action | Value produced or shown | Source |
-|---|---|---|
-| Render the hero | handle, name, headline, location, summary | profile entry fields |
-| Render project cards | hook, stack tags, link states, order | case study entries in array order |
-| Render the compact experience list | role, organization, period, kind label, summary | experience entries, highlights omitted here by design |
-| Render timeline highlights | full highlight list per role | experience entry highlights field |
-| Render verified artifact chips | case study titles and targets | stored slugs on each experience entry, with titles derived from the matching case study entries |
-| Render education | degree, institution, detail, year | education entry |
+| Action                             | Value produced or shown                                                              | Source                                                                                                                        |
+| ---------------------------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Render the hero                    | handle, name, headline, location, summary                                            | profile entry fields                                                                                                          |
+| Render the rail systems count      | Selected Systems count in the rail jump link                                         | derived in the data layer from the `caseStudies` list length, passed through the shell to the rail                            |
+| Render the systems intro line      | fixed screen sentence under the Selected Systems heading                             | presentation copy fixed in the home section component from `docs/screens/01-engineering-overview.html`, not a data field      |
+| Render project cards               | hook, stack tags, link states, order                                                 | case study entries in array order                                                                                             |
+| Render the compact experience list | role heading with organization joined by a middle dot where present, period, summary | experience entries, highlights omitted here by design, kind label and separate organization line held for the experience page |
+| Render timeline highlights         | full highlight list per role                                                         | experience entry highlights field                                                                                             |
+| Render verified artifact chips     | case study titles and targets                                                        | stored slugs on each experience entry, with titles derived from the matching case study entries                               |
+| Render education                   | degree, institution, detail, year                                                    | education entry                                                                                                               |
 
 **Key invariants**:
 
 1. Home never shows a highlight list. Highlights belong to the timeline page and case study pages.
 2. Card order, timeline order, and data array order are the same order.
-3. Every visible fact traces to a data field. Decorative copy beyond the screen images does not get invented during the build.
+3. Every visible fact traces to a data field. Decorative copy beyond the screen images does not get invented during the build. The one exception is fixed screen copy named in the value sourcing table, such as the systems intro line.
 
 **Security model**: public read only pages. No forms, no accounts, no tracking scripts in this child.
 

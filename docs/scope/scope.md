@@ -54,9 +54,9 @@ spec [0002](../specs/0001-portfolio-core/0002-overview-and-timeline.md) · part 
 
 - [x] Design it (spec): /architect overview & experience timeline
 - [ ] Build it: /develop overview & experience timeline
-  - [ ] Home hero with profile links and copy email button (AC-1)
-  - [ ] Project index cards inside the systems anchor section (AC-2)
-  - [ ] Compact experience list and education line on home (AC-3)
+  - [x] Home hero with profile links and copy email button (AC-1)
+  - [x] Project index cards inside the systems anchor section (AC-2)
+  - [x] Compact experience list and education line on home (AC-3)
   - [ ] Experience page with full highlights and verified artifact chips (AC-4)
   - [ ] No invented scores review plus screenshot comparison (AC-5, AC-6)
 - [ ] Verify it: /check verify overview & experience timeline
@@ -87,7 +87,7 @@ spec [0004](../specs/0001-portfolio-core/0004-artifact-links-and-diagrams.md) ·
 
 - [x] Design it (spec): /architect artifact links & diagrams
 - [ ] Build it: /develop artifact links & diagrams
-  - [ ] Artifact link component with available, pending, and private states (AC-1, AC-2)
+  - [x] Artifact link component with available, pending, and private states (AC-1, AC-2)
   - [ ] Flow viewer with step buttons and detail panel (AC-3, AC-4)
   - [ ] Mobile containment for viewer and code blocks (AC-5)
   - [ ] Screenshot comparison of badge and selected step states (AC-6)
@@ -101,10 +101,10 @@ spec [0005](../specs/0001-portfolio-core/0005-contact-actions.md) · part of [Po
 
 - [x] Design it (spec): /architect frictionless contact actions
 - [ ] Build it: /develop frictionless contact actions
-  - [ ] Copy email button with copied and blocked states (AC-1, AC-2)
+  - [x] Copy email button with copied and blocked states (AC-1, AC-2)
   - [ ] Placement in shell, hero, and resume pending card, plus mail link (AC-1, AC-3)
-  - [ ] Social links through the artifact link component (AC-4)
-  - [ ] Blocked clipboard test and single address source audit (AC-2, AC-5)
+  - [x] Social links through the artifact link component (AC-4)
+  - [x] Blocked clipboard test and single address source audit (AC-2, AC-5)
 - [ ] Verify it: /check verify frictionless contact actions
 
 ### 8. Downloadable/Viewable Resume · in-progress

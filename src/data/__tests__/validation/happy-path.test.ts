@@ -4,7 +4,6 @@ import {
   education,
   experienceEntries,
   caseStudies,
-  caseStudyBySlug,
   resumeAsset,
 } from "@/data";
 

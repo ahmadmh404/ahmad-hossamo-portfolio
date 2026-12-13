@@ -4,6 +4,7 @@ import {
   caseStudyBySlug,
   experienceEntries,
   projectIndexCards,
+  shortCoreStackLabels,
 } from "@/data";
 
 describe("Data Layer - Derived Exports (AC-5)", () => {
@@ -15,7 +16,7 @@ describe("Data Layer - Derived Exports (AC-5)", () => {
       expect(card.slug).toBe(cs.slug);
       expect(card.title).toBe(cs.title);
       expect(card.oneLineArchitectureHook).toBe(cs.subtitle);
-      expect(card.verifiedStack).toEqual(cs.verifiedStack);
+      expect(card.verifiedStack).toEqual(shortCoreStackLabels(cs.verifiedStack));
       expect(card.liveDemo).toEqual(cs.liveDemo);
       expect(card.repo).toEqual(cs.repo);
     }

@@ -223,6 +223,53 @@ export function caseStudyBySlug(slug: string): CaseStudyDetail | undefined {
 }
 
 /* ------------------------------------------------------------------ */
+/* Short core stack labels (home cards only)                          */
+/* ------------------------------------------------------------------ */
+
+// Explicit short-label mappings for known long verifiedStack entries.
+const shortStackLabelMap: Record<string, string> = {
+  "Next.js 15 (App Router)": "Next.js",
+  "Next.js 16": "Next.js",
+  "tRPC v11": "tRPC",
+  "React 19": "React",
+  "Drizzle ORM + PostgreSQL": "PostgreSQL",
+  "Mux (video processing & delivery)": "Mux",
+  "Upstash Workflow (QStash)": "Upstash",
+  "Cloudflare AI (Flux-1-Schnell)": "Cloudflare AI",
+  "UploadThing (asset storage)": "UploadThing",
+  "Clerk (authentication)": "Clerk",
+  "Tailwind CSS + shadcn/ui": "Tailwind CSS",
+  "Inngest Agent Kit": "Inngest",
+  "PostgreSQL (Neon)": "PostgreSQL",
+};
+
+function shortenStackLabel(label: string): string {
+  const mapped = shortStackLabelMap[label];
+  if (mapped !== undefined) {
+    return mapped;
+  }
+  // Generic fallback: strip parenthetical qualifiers and trailing version tokens.
+  return label
+    .replace(/\s*\([^)]*\)\s*$/, "")
+    .replace(/\s+(?:v?\d+(?:\.\d+)*)\s*$/, "");
+}
+
+// Shorten each verifiedStack entry to a core label, dedupe preserving
+// data order, and cap the list at five labels.
+export function shortCoreStackLabels(stack: string[]): string[] {
+  const seen = new Set<string>();
+  const labels: string[] = [];
+  for (const raw of stack) {
+    const label = shortenStackLabel(raw);
+    if (!seen.has(label)) {
+      seen.add(label);
+      labels.push(label);
+    }
+  }
+  return labels.slice(0, 5);
+}
+
+/* ------------------------------------------------------------------ */
 /* Project index cards (derived for home page)                         */
 /* ------------------------------------------------------------------ */
 
@@ -230,10 +277,12 @@ export const projectIndexCards: ProjectIndexCard[] = caseStudies.map((cs) => ({
   slug: cs.slug,
   title: cs.title,
   oneLineArchitectureHook: cs.subtitle,
-  verifiedStack: cs.verifiedStack,
+  verifiedStack: shortCoreStackLabels(cs.verifiedStack),
   liveDemo: cs.liveDemo,
   repo: cs.repo,
 }));
+
+export const systemsCount: number = caseStudies.length;
 
 /* ------------------------------------------------------------------ */
 /* Validation side effect runs on module load                          */

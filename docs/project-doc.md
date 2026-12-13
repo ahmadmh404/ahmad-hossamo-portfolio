@@ -63,6 +63,10 @@ No folder or file names are prescribed here; choose a clean structure that enfor
 - **Diagram overflow on mobile screens:** Architecture flow diagrams and code blocks commonly break mobile layouts by causing horizontal page scroll. Every diagram and code block must either wrap cleanly or scroll inside its own bounded container.
 - **Over-engineered UI components:** Pulling in heavy animation libraries or complex state managers for static portfolio content slows down load times and complicates maintenance.
 
+## Visual comparison
+
+Screenshot comparisons for acceptance check AC 5 are run with an image capable model. Use NVIDIA Nemotron 3.5 Super VL (nvidia nemotron 3.5 super vl free). Compare each route capture at desktop width and at 375px against the matching PNG file in docs/screens. The matching HTML file is the structure reference for each screen.
+
 ## What has to be true before this ships
 
 1. **Zero dead links:** Clicking every project demo link, repository link, social link, and resume download opens a valid destination (or displays an explicit, non-broken "Link pending" state where URLs are not yet supplied).

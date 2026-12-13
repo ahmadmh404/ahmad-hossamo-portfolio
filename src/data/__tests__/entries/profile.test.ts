@@ -15,17 +15,17 @@ describe("Raw Profile Entries - Traceability (AC-6)", () => {
   });
 
   it("location is Tartus, Syria (supplied fact)", () => {
-    expect(rawProfile.location).toBe("Tartus, Tartus Governorate, Syria");
+    expect(rawProfile.location).toBe("Tartus, Syria");
   });
 
   it("handle is ahmad.hossamo (supplied fact)", () => {
     expect(rawProfile.handle).toBe("ahmad.hossamo");
   });
 
-  it("summaryProse is non-empty and reflects career trajectory", () => {
-    expect(rawProfile.summaryProse.length).toBeGreaterThan(100);
-    expect(rawProfile.summaryProse).toContain("Full-Stack Developer");
-    expect(rawProfile.summaryProse).toContain("Product Design");
+  it("summaryProse matches the amended spec wording", () => {
+    expect(rawProfile.summaryProse).toBe(
+      "Building asynchronous LLM pipelines, durable background queues, and type-safe backend systems.",
+    );
   });
 
   it("github link is available with correct URL", () => {
