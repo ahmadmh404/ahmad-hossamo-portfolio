@@ -8,7 +8,11 @@ interface ArtifactLinkProps {
   className?: string;
 }
 
-export function ArtifactLink({ artifact, label, className }: ArtifactLinkProps) {
+export function ArtifactLink({
+  artifact,
+  label,
+  className,
+}: ArtifactLinkProps) {
   const url = artifact.url;
 
   if (
@@ -32,7 +36,8 @@ export function ArtifactLink({ artifact, label, className }: ArtifactLinkProps) 
     );
   }
 
-  const badgeText = artifact.state === "private" ? "Repo private" : "Link pending";
+  const badgeText =
+    artifact.state === "private" ? "Repo private" : "Link pending";
 
   return (
     <Badge

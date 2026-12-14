@@ -42,20 +42,15 @@ export function EngineeringOverviewScreen({
   );
 
   return (
-    <div id="top" className="min-h-screen lg:[&>div>aside]:w-[280px]">
-      <MobileHeader
-        handle={data.profile.handle}
-        // navItems={[]}
-        pageLinks={pageLinks}
-      />
-      <AppShell rail={rail}>
+    <div id="top" className="min-h-screen">
+      <MobileHeader handle={data.profile.handle} pageLinks={pageLinks} />
+      <AppShell rail={rail} railClassName="lg:w-70">
         {state === "loading" ? (
           <OverviewSkeleton />
         ) : state === "error" ? (
           <ScreenError />
         ) : (
-          <div className="flex flex-col gap-12">
-            <div className="lg:hidden">{rail}</div>
+          <div className="flex flex-col gap-10">
             <section
               id="systems"
               aria-labelledby="systems-heading"

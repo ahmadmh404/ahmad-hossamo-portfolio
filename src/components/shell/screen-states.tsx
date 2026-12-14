@@ -38,7 +38,7 @@ export function ScreenError({
       role="alert"
       className="rounded-md border border-border shadow-none ring-0"
     >
-      <CardContent>{message}</CardContent>
+      <CardContent className="p-4">{message}</CardContent>
     </Card>
   );
 }

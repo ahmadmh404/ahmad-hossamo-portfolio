@@ -34,7 +34,11 @@ describe("EngineeringOverviewScreen", () => {
     render(<EngineeringOverviewScreen data={data} />);
 
     expect(data.projects.length).toBe(2);
-    expect(screen.getAllByText("Selected Systems (2)").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Selected Systems (2)")).toHaveLength(1);
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(
+      screen.getAllByRole("button", { name: "Copy Email" }),
+    ).toHaveLength(1);
   });
 
   it("links Inspect Architecture to each case study slug in data order", () => {

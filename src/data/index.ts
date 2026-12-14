@@ -282,8 +282,6 @@ export const projectIndexCards: ProjectIndexCard[] = caseStudies.map((cs) => ({
   repo: cs.repo,
 }));
 
-export const systemsCount: number = caseStudies.length;
-
 /* ------------------------------------------------------------------ */
 /* Validation side effect runs on module load                          */
 /* ------------------------------------------------------------------ */
