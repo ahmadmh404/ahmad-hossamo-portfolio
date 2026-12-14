@@ -1,10 +1,15 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:is(.dark *));
+
 :root {
+  color-scheme: light;
   --background: #fafafa;
   --foreground: #09090b;
   --card: #ffffff;
   --card-foreground: #09090b;
+  --popover: #ffffff;
+  --popover-foreground: #09090b;
   --primary: #18181b;
   --primary-foreground: #fafafa;
   --secondary: #f4f4f5;
@@ -14,10 +19,11 @@
   --accent: #e4e4e7;
   --accent-foreground: #09090b;
   --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #52525b;
   --destructive: #b91c1c;
   --destructive-foreground: #fafafa;
 
-  /* Shell spacing tokens (from docs/anchor.html) */
   --spacing-gutter-xs: 4px;
   --spacing-gutter-sm: 8px;
   --spacing-gutter-md: 16px;
@@ -26,19 +32,18 @@
   --spacing-section: 48px;
   --spacing-page-margin: 24px;
 
-  /* Shell border radius tokens */
-  --radius-sm: 4px;
-  --radius: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius: 0.375rem;
   --radius-full: 9999px;
 }
 
 .dark {
+  color-scheme: dark;
   --background: #09090b;
   --foreground: #fafafa;
   --card: #111113;
   --card-foreground: #fafafa;
+  --popover: #111113;
+  --popover-foreground: #fafafa;
   --primary: #fafafa;
   --primary-foreground: #09090b;
   --secondary: #1c1c1f;
@@ -48,6 +53,8 @@
   --accent: #27272a;
   --accent-foreground: #fafafa;
   --border: #27272a;
+  --input: #27272a;
+  --ring: #a1a1aa;
   --destructive: #ef4444;
   --destructive-foreground: #fafafa;
 }
@@ -57,6 +64,8 @@
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -66,11 +75,12 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains-mono);
-  --font-material-symbols: "Material Symbols Outlined";
   --spacing-gutter-xs: var(--spacing-gutter-xs);
   --spacing-gutter-sm: var(--spacing-gutter-sm);
   --spacing-gutter-md: var(--spacing-gutter-md);
@@ -78,10 +88,10 @@
   --spacing-gutter-xl: var(--spacing-gutter-xl);
   --spacing-section: var(--spacing-section);
   --spacing-page-margin: var(--spacing-page-margin);
-  --radius-sm: var(--radius-sm);
-  --radius: var(--radius);
-  --radius-md: var(--radius-md);
-  --radius-lg: var(--radius-lg);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
   --radius-full: var(--radius-full);
   --font-size-headline-lg: 36px;
   --line-height-headline-lg: 43px;
@@ -117,8 +127,12 @@
   --font-weight-mono-md: 400;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
 }

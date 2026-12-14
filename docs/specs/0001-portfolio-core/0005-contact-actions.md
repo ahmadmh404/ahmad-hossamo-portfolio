@@ -17,7 +17,7 @@ A reviewer who finishes reading should reach your inbox in one click. The copy b
 
 **Acceptance criteria**:
 
-1. **AC-1**: The copy email button copies the profile email address to the clipboard on activation and shows clear confirmation: the icon changes from copy to check and the label reads Copied. The confirmation clears after a few seconds and the button returns to its idle state.
+1. **AC-1**: The copy email button copies the profile email address to the clipboard on activation and shows clear confirmation: the icon changes from the lucide Copy icon to the lucide Check icon and the label reads Copied. The confirmation clears after 2000ms and the button returns to its idle state.
 2. **AC-2**: When clipboard access is blocked or unavailable, the button area shows the address itself as selectable text, so a person can select it and copy by hand. No silent failure and no error toast that vanishes unread.
 3. **AC-3**: The mail link uses the profile email in a `mailto:` address and opens the visitor system mail client with no extra form fields.
 4. **AC-4**: GitHub and LinkedIn links render through the artifact link component (child spec 0004), so a supplied address opens for real and a missing one shows its badge state.
@@ -35,13 +35,13 @@ Note on the types file: its copy props describe a controlled mock button with no
 
 **Data model sketch**: consumes the single profile entry from child spec 0001 (email, GitHub link, LinkedIn link). No new fields.
 
-**State transitions**: idle, then copied after a successful copy, then back to idle after a few seconds. Idle to blocked after a failed copy attempt. Blocked shows the selectable address text in place of the button label area.
+**State transitions**: idle, then copied after a successful copy, then back to idle after 2000ms. Idle to blocked after a failed copy attempt. Blocked shows the selectable address text in place of the button label area.
 
 **API surface** (component props and one plain anchor):
 
 | Surface         | Inputs                       | Behavior                                                                                                     |
 | --------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| CopyEmailButton | email text from profile data | copies on activation, shows check icon and Copied label on success, shows selectable address text on failure |
+| CopyEmailButton | email text from profile data | idle shows the lucide Copy icon, copies on activation, shows the lucide Check icon and Copied label on success, shows selectable address text in place of the label area on failure |
 | Mail link       | email text from profile data | anchor with a `mailto:` address, no query fields                                                             |
 
 **Value sourcing**:
@@ -72,8 +72,8 @@ Note on the types file: its copy props describe a controlled mock button with no
 
 ## Build plan
 
-1. Build the copy email button leaf with idle, copied, and blocked states, satisfies **AC-1**, **AC-2**.
-2. Place the button and mail link in the shell rail, the mobile panel, the home hero, and the resume pending card (child spec 0006), satisfies **AC-1**, **AC-3**.
+1. Build the copy email button leaf at `src/components/shell/copy-email-button.tsx` with idle, copied, and blocked states, satisfies **AC-1**, **AC-2**.
+2. Place the button and mail link in the shell rail on home in step 3, where the rail profile block is the home hero with no duplicate hero block and no copy button added to the mobile drawer in step 3, and place the button in the resume pending card with child spec 0006 in step 7, satisfies **AC-1**, **AC-3**.
 3. Render GitHub and LinkedIn through the artifact link component wherever profile links appear, satisfies **AC-4**.
 4. Test the blocked clipboard path by denying permission, satisfies **AC-2**, **AC-5**.
 

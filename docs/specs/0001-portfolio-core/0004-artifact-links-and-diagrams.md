@@ -17,7 +17,7 @@ Every claim on the site ends in one of two honest states: a real link a reviewer
 
 **Acceptance criteria**:
 
-1. **AC-1**: One artifact link component renders all demo, repo, and social links site wide. Available links render a real anchor opening in a new tab with safe relationship attributes. Pending links render a disabled badge reading Link pending. Private links render a disabled badge reading Repo private. The component never renders a placeholder address or an empty href. The resume navigation entry is not handled by this component. It is an ordinary internal link to the resume page from the shell (umbrella AC-2).
+1. **AC-1**: One artifact link component renders all demo, repo, and social links site wide. Available links render a real anchor opening in a new tab with safe relationship attributes. Pending links render a disabled badge reading Link pending. Private links render a disabled badge reading Repo private. The component never renders a placeholder address or an empty href. The resume navigation entry is not handled by this component. It is an ordinary internal link to the resume page, supplied by the screen design that shows it.
 2. **AC-2**: Link labels are fixed and honest: Live demo, Source repository, GitHub, and LinkedIn. The component accepts the label as a prop so callers stay explicit. No Resume label exists here, because that navigation entry points at an internal page.
 3. **AC-3**: The flow viewer renders each flow step as a real button showing its layer and label. Activating a step shows that step detail text (its data contract and failure handling note) in a panel beside or below the steps. The first step is selected by default.
 4. **AC-4**: Layer names shown to readers are plain words: Client, API, Queue, AI, Database. The stored layer values stay client, api, queue, ai, db.
@@ -72,7 +72,7 @@ Inline rationale: links are the credibility surface of this site, so one compone
 
 ## Build plan
 
-1. Build the artifact link component with the three states and the fixed label list, satisfies **AC-1**, **AC-2**.
+1. Build the artifact link component at `src/components/shell/artifact-link.tsx` with the three states and the fixed label list, satisfies **AC-1**, **AC-2**.
 2. Build the flow viewer with step buttons, layer name mapping, default selection, and the detail panel, satisfies **AC-3**, **AC-4**.
 3. Add mobile containment (scrollable containers, wrapping panel text) to the viewer and to code blocks from child spec 0003, satisfies **AC-5**.
 4. Run screenshot comparison for badge states and one selected step state at desktop width and 375px, satisfies **AC-6**.
@@ -91,7 +91,7 @@ Inline rationale: links are the credibility surface of this site, so one compone
 
 **Neutral**:
 
-1. The same link component serves social links, so those surfaces stay consistent without extra spec text. Resume navigation stays a plain internal link owned by the shell.
+1. The same link component serves social links, so those surfaces stay consistent without extra spec text. Resume links stay plain internal links supplied by the screen design that shows them.
 
 ## Follow-up
 

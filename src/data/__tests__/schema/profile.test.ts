@@ -74,6 +74,7 @@ describe("EngineerProfileHero Schema (AC-1)", () => {
 
   it("rejects missing github link", () => {
     const { github, ...rest } = validProfile;
+    expect(github).toBeDefined();
     const result = engineerProfileHeroSchema.safeParse(rest);
     expect(result.success).toBe(false);
   });

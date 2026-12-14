@@ -27,7 +27,7 @@ Slice 1 turns the scaffold into your working portfolio. You get a home page with
 **Acceptance criteria**:
 
 1. **AC-1**: Every route (`/`, `/experience`, `/systems/[slug]` for each case study, `/resume`, and the not found page) renders at build time from the data layer, with no runtime database query, no third party fetch, and no environment variable needed to render.
-2. **AC-2**: Every route shows the same shell: a sticky left rail on large screens and a sticky top bar with a side panel menu on smaller screens, both fed by profile data. The navigation order is fixed everywhere: Overview (`/`), Experience (`/experience`), Systems (`/#systems`), Resume (`/resume`), then the GitHub and LinkedIn artifact links.
+2. **AC-2**: Every route shows the same shell: a sticky left rail on large screens and a sticky top bar with a side panel menu on smaller screens, both fed by profile data. Each screen design supplies its own jump links for the rail and the side panel, rather than one fixed navigation sequence shared by every route.
 3. **AC-3**: Every page carries a title and a short description taken from its data entry, with root defaults in the layout file.
 4. **AC-4**: At a 375px wide viewport, no page scrolls sideways. Diagrams and code blocks scroll inside their own containers.
 5. **AC-5**: Rendered pages match the screen images in `docs/screens` at desktop width and at 375px, checked by comparing fresh screenshots against those PNG files with an image capable model. The matching HTML file is the structure reference for each screen.
@@ -51,7 +51,7 @@ Separate pages and the umbrella shape keep each feature buildable and checkable 
 | `/resume`         | `docs/screens/04-resume-viewer.png`        | resume asset entry, profile email and social links        | resume asset fields                 |
 | any unknown route | `docs/screens/05-not-found-fallback.png`   | slug, title, and path derived from every case study entry | root defaults                       |
 
-1. The shell design source is `docs/anchor.png` with `docs/anchor.html` for structure. The rail shows from the large breakpoint up. Below that breakpoint, the top bar shows your handle and a menu button that opens a side panel with the same links in the same order as AC-2. The home project section carries the anchor id `systems`, so the Systems navigation link (`/#systems`) lands on it from any page.
+1. The shell design source is `docs/anchor.png` with `docs/anchor.html` for structure. The rail shows from the large breakpoint up. Below that breakpoint, the top bar shows your handle and a menu button that opens a side panel. Each screen design supplies its own jump links for the rail and for the side panel, fed by profile data, instead of one fixed navigation sequence shared by every route. The home project section carries the anchor id `systems`, so a jump link to `/#systems` lands on it from any page.
 2. Case study routes come from the data layer list at build time, so a new entry becomes a new page with no route code change.
 3. Screen state components (a loading skeleton and an error card) exist in the shell for component stories and tests. Live routes render validated default data only. There is no empty state, because invalid content fails the build instead (basis: `docs/types.ts`, static content has no empty state).
 
@@ -70,7 +70,7 @@ Root defaults stay in the root layout file and match the values already there: t
 **Shared contracts**:
 
 1. Content shape, validation rules, and field ownership live in [0001 Content data layer](0001-content-data-layer.md). No other spec redefines a field.
-2. Link display states (available, pending, private) live in [0004 Artifact links and diagrams](0004-artifact-links-and-diagrams.md). Every screen uses that one component for demo, repo, and social links. The resume entry in navigation is an ordinary internal link to the resume page, not an artifact link.
+2. Link display states (available, pending, private) live in [0004 Artifact links and diagrams](0004-artifact-links-and-diagrams.md). Every screen uses that one component for demo, repo, and social links. A resume link, where a screen design shows one, is an ordinary internal link to the resume page, not an artifact link.
 3. Copy email behavior lives in [0005 Contact actions](0005-contact-actions.md). The button is a small interactive leaf component, so page content still renders as static HTML first (basis: `CLAUDE.md`, isolate client side interaction to small leaf components).
 4. The resume file rule (viewer when the file exists, pending card when it does not) lives in [0006 Resume page](0006-resume-page.md).
 
