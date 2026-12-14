@@ -24,6 +24,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Validation: every data entry parsed through a strict Zod schema at build time.
 - Styling: Tailwind CSS v4, shadcn/ui primitives, lucide-react icons, `next/font/google` Inter and JetBrains Mono.
 - Banned: no ORMs or databases, no AI SDKs, no heavy animation libraries, no client data fetching libraries.
+- Package Manager: bun
 
 Source: docs/tech-stack.md
 
