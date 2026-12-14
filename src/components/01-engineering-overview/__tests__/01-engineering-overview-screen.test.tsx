@@ -51,17 +51,18 @@ describe("EngineeringOverviewScreen", () => {
     ]);
   });
 
-  it("shows compact experience headings with role and organization", () => {
+  it("shows compact experience headings with role only", () => {
     render(<EngineeringOverviewScreen data={data} />);
 
     for (const entry of experienceEntries) {
-      const heading = entry.organization
-        ? `${entry.role} · ${entry.organization}`
-        : entry.role;
       expect(
-        screen.getByRole("heading", { name: heading }),
+        screen.getByRole("heading", { name: entry.role }),
       ).toBeInTheDocument();
     }
+
+    expect(screen.getByText("2024 – Present")).toBeInTheDocument();
+    expect(screen.getByText("2025 – 2026")).toBeInTheDocument();
+    expect(screen.getByText("Jun – Sep 2026")).toBeInTheDocument();
   });
 
   it("does not show experience highlight strings on home", () => {
