@@ -44,7 +44,7 @@ export function EngineeringOverviewScreen({
   return (
     <div id="top" className="min-h-screen">
       <MobileHeader handle={data.profile.handle} pageLinks={pageLinks} />
-      <AppShell rail={rail} railClassName="lg:w-70">
+      <AppShell rail={rail} railClassName="lg:w-76">
         {state === "loading" ? (
           <OverviewSkeleton />
         ) : state === "error" ? (

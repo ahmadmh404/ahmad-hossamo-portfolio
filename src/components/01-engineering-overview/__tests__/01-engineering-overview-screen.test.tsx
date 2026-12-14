@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/react";
 
-import { EngineeringOverviewScreen } from "../01-engineering-overview-screen";
+import { EngineeringOverviewScreen } from "../engineering-overview-screen";
 import {
   education,
   experienceEntries,

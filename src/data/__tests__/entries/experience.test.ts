@@ -48,8 +48,13 @@ describe("Raw Experience Entries - Traceability (AC-6)", () => {
     }
   });
 
-  it("verifiedArtifactSlugs are empty arrays (no case studies linked yet per scope)", () => {
-    for (const entry of rawExperienceEntries) {
+  it("verified artifact slugs link the shipped systems to the freelance entry, per the screen design mapping", () => {
+    const freelance = rawExperienceEntries[0]!;
+    expect(freelance.verifiedArtifactSlugs).toEqual([
+      "meawtube",
+      "ai-powered-job-board",
+    ]);
+    for (const entry of rawExperienceEntries.slice(1)) {
       expect(entry.verifiedArtifactSlugs).toEqual([]);
     }
   });

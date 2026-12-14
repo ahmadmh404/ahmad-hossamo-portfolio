@@ -7,11 +7,15 @@ export interface EducationEntryProps {
 
 export function EducationEntry({ education }: EducationEntryProps) {
   return (
-    <Card className="rounded-md border border-border py-4 shadow-none ring-0">
-      <CardContent className="flex flex-wrap items-center justify-between gap-2 px-4">
+    <Card className="rounded-md border border-border p-6 shadow-none ring-0">
+      <CardContent className="flex flex-wrap items-center justify-between gap-2 p-0">
         <div>
-          <h3 className="text-lg font-medium leading-snug">{education.degree}</h3>
-          <p className="text-sm text-muted-foreground">{education.institution}</p>
+          <h3 className="text-lg font-medium leading-snug">
+            {education.degree}
+          </h3>
+          <p className="text-sm text-muted-foreground">
+            {education.institution}
+          </p>
           {education.detail && (
             <p className="text-sm text-muted-foreground">{education.detail}</p>
           )}

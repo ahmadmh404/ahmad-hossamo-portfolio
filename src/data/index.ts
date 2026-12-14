@@ -10,7 +10,7 @@ import type {
   ResumeAsset,
 } from "@/types";
 
-import { rawProfile, rawEducation } from "./profile";
+import { rawProfile, rawEducation, rawTimelineIntro } from "./profile";
 
 import { rawExperienceEntries } from "./experience";
 
@@ -172,6 +172,13 @@ export const profile: EngineerProfileHero = validate(
     // resumePdfPath removed per spec amendment
   },
   "profile (final)",
+);
+
+// Timeline intro (validated, consumed by the experience page and its metadata)
+export const timelineIntro: string = validate(
+  z.string().trim().min(1, "timeline intro must not be empty"),
+  rawTimelineIntro,
+  "timeline intro",
 );
 
 // Education

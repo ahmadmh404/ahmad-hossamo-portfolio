@@ -1,4 +1,4 @@
-import { EngineeringOverviewScreen } from "@/components/01-engineering-overview/01-engineering-overview-screen";
+import { EngineeringOverviewScreen } from "@/components/01-engineering-overview/engineering-overview-screen";
 import {
   education,
   experienceEntries,

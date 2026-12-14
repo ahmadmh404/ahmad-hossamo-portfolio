@@ -53,13 +53,13 @@ Concise summary of production work (Freelance Full-Stack & AI Engineer, Co-Found
 spec [0002](../specs/0001-portfolio-core/0002-overview-and-timeline.md) · part of [Portfolio Core umbrella](../specs/0001-portfolio-core/index.md)
 
 - [x] Design it (spec): /architect overview & experience timeline
-- [ ] Build it: /develop overview & experience timeline
+- [x] Build it: /develop overview & experience timeline
   - [x] Home hero with profile links and copy email button (AC-1)
   - [x] Project index cards inside the systems anchor section (AC-2)
   - [x] Compact experience list and education line on home (AC-3)
-  - [ ] Experience page with full highlights and verified artifact chips (AC-4)
+  - [x] Experience page with full highlights and verified artifact chips (AC-4)
   - [ ] No invented scores review plus screenshot comparison (AC-5, AC-6)
-- [ ] Verify it: /check verify overview & experience timeline
+- [x] Verify it: /check verify overview & experience timeline
 
 ### 5. Case study pages · GA · in-progress
 
