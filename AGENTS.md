@@ -30,3 +30,11 @@ Source: docs/tech-stack.md
 ## Build approach
 
 Tracer Bullet (vertical slices; each feature built end to end through every layer, working)
+
+## Conventions
+
+- Shell frame: `AppShell` in `src/components/shell/app-shell.tsx` takes `rail`, `children`, and optional `railClassName`, and renders the one rail node once. It stacks first on small screens and sits as a sticky left column on large screens.
+- Mobile drawer: `MobileHeader` in `src/components/shell/mobile-header.tsx` uses `SheetProvider`, `SheetTrigger`, `SheetContent`, and `SheetTitle` from `src/components/ui/sheet.tsx`. Do not hand roll a dialog for this drawer.
+- Artifact links: the Zod schema in the data layer is the main guard for the available state. The check in `src/components/shell/artifact-link.tsx` stays as a second guard at render time.
+- Home experience: compact headings show role only. Organization belongs to the later experience page. Periods use the years only format from `formatExperiencePeriod` in `src/components/01-engineering-overview/experience-entry.tsx`, with abbreviated months and one shared year when both ends fall in the same year. Raw period strings in `src/data/experience.ts` stay unchanged.
+- Rail count: there is no `systemsCount` export. The home screen counts the project list length (`data.projects.length`) for the Selected Systems jump link.
