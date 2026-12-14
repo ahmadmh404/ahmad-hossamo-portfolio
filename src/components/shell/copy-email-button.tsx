@@ -94,7 +94,7 @@ export function CopyEmailButton({ email, className }: CopyEmailButtonProps) {
             variant="secondary"
             onClick={handleCopy}
             aria-live="polite"
-            className={cn("h-9 w-full", className)}
+            className={cn("h-9 w-full space-x-2", className)}
           >
             {isCopied ? (
               <Check className="size-4" aria-hidden="true" />
