@@ -3,28 +3,25 @@
     "id": "01-engineering-overview",
     "name": "Engineering Overview & Systems Index",
     "category": "core_loop",
+    "route": "/",
     "user_goal": "Scan Ahmad's core full-stack and applied AI architecture background within 30 seconds, verify production experience, and jump directly into a project case study or copy contact info.",
-    "layout_structure": "Single-column documentation layout (max-w-3xl centered) with sticky minimal top nav, concise hero summary with direct artifact/contact triggers, Selected Systems index grid, Experience timeline, and Education block.",
+    "layout_structure": "Desktop: sticky left profile rail (handle, name, headline, location, summary, View Resume PDF, Copy Email, GitHub/LinkedIn chips, On this page links) beside a single content column with Selected Systems cards, Experience list and Education. Mobile: sticky header with Sheet navigation.",
     "view_dto": {
       "entities": [
         {
           "name": "EngineerProfileHero",
           "fields": {
             "fullName": "string",
+            "handle": "string",
             "headline": "string",
             "location": "string",
             "summaryProse": "string",
             "email": "string",
-            "githubUrl": "string | null",
-            "linkedinUrl": "string | null",
+            "github": "ArtifactLink",
+            "linkedin": "ArtifactLink",
             "resumePdfPath": "string"
           },
-          "actions": [
-            "copyEmailToClipboard()",
-            "openMailClient()",
-            "openResumeViewer()",
-            "openExternalProfile(url)"
-          ]
+          "actions": ["onCopyEmail()", "copied (controlled)"]
         },
         {
           "name": "ProjectIndexCard",
@@ -33,23 +30,22 @@
             "title": "string",
             "oneLineArchitectureHook": "string",
             "verifiedStack": "string[]",
-            "liveDemoUrl": "string | null",
-            "repoUrl": "string | null",
-            "artifactStatus": "'live' | 'repo_only' | 'link_pending'"
+            "liveDemo": "ArtifactLink",
+            "repo": "ArtifactLink"
           },
-          "actions": [
-            "navigateToCaseStudy(slug)",
-            "openLiveDemo(liveDemoUrl)",
-            "openRepository(repoUrl)"
-          ]
+          "actions": []
         },
         {
           "name": "ExperienceEntry",
           "fields": {
+            "id": "string",
             "role": "string",
             "organization": "string",
             "period": "string",
-            "architecturalHighlights": "string[]"
+            "kindLabel": "string",
+            "summary": "string",
+            "architecturalHighlights": "string[]",
+            "verifiedArtifacts": "CaseStudyRef[]"
           },
           "actions": []
         },
@@ -58,6 +54,7 @@
           "fields": {
             "degree": "string",
             "institution": "string",
+            "detail": "string | undefined",
             "graduationYear": "string"
           },
           "actions": []
@@ -72,43 +69,46 @@
         "aiChatPromptInput"
       ]
     },
-    "key_components": [
-      "Card",
-      "Badge",
-      "Button",
-      "Tooltip",
-      "Separator",
-      "Sheet (mobile nav)"
-    ],
-    "ai_touchpoint": "none"
+    "states": ["default", "loading", "error"],
+    "navigates_to": ["/systems/[slug]", "/resume"],
+    "key_components": ["Card", "Badge", "Button", "Tooltip", "Separator", "Sheet"],
+    "ai_touchpoint": "none",
+    "stitch_files": {
+      "png": "screens/01-engineering-overview.png",
+      "html": "screens/01-engineering-overview.html",
+      "note": "Anchor screen. Exported as 01a_engineering_overview_split_docs_rail."
+    }
   },
   {
     "id": "02-project-case-study",
     "name": "Architectural Case Study Deep Dive",
     "category": "core_loop",
-    "user_goal": "Inspect how a specific production system (e.g., MeawTube, AI-Powered Job Board, ClineWatch, Multi-Tenant SaaS Boilerplate) handles async pipelines, webhooks, caching, and trade-offs, and open its live deployment or repository.",
-    "layout_structure": "Documentation article layout (max-w-3xl) with breadcrumb back to index, artifact action bar (Live Demo / Repo / Pending badge), interactive System Architecture Flow viewer, and MDX prose sections for Problem, Architecture Decisions, Failure Modes & Mitigations, and Trade-Offs.",
+    "route": "/systems/[slug]",
+    "user_goal": "Inspect how a specific production system (MeawTube, AI-Powered Job Board, ClineWatch, Multi-Tenant SaaS Boilerplate) handles async pipelines, webhooks, caching and trade-offs, and open its live deployment or repository.",
+    "layout_structure": "Desktop: sticky left case-study rail (back link, case study number, status badge, title, summary, stack, Open Live Demo, repo state, On this page, Copy Email) beside a documentation column with breadcrumb, H1, subtitle, the System Inspection card (Tabs: System Flow Diagram, Trade-Offs & Failure Modes, Implementation Snippet), prose sections, and a Next System card. Mobile: sticky header with Sheet.",
     "view_dto": {
       "entities": [
         {
           "name": "CaseStudyDetail",
           "fields": {
             "slug": "string",
+            "caseStudyNumber": "string",
             "title": "string",
+            "summary": "string",
             "subtitle": "string",
             "verifiedStack": "string[]",
-            "liveDemoUrl": "string | null",
-            "repoUrl": "string | null",
-            "systemFlowNodes": "Array<{ id: string; label: string; layer: 'client' | 'api' | 'queue' | 'ai' | 'db'; detail: string }>",
-            "keyTradeOffs": "Array<{ decision: string; reasoning: string; failureModePrevented: string }>",
-            "mdxContent": "MDXRemoteSerializeResult"
+            "liveDemo": "ArtifactLink",
+            "repo": "ArtifactLink",
+            "systemFlowNodes": "SystemFlowNode[]",
+            "keyTradeOffs": "TradeOff[]",
+            "snippet": "ImplementationSnippet",
+            "sections": "ProseSection[]",
+            "nextCaseStudy": "{ slug; title; hook } | null"
           },
           "actions": [
-            "switchInspectionTab('diagram' | 'tradeoffs' | 'code')",
-            "selectFlowNode(nodeId)",
-            "openLiveDemo(liveDemoUrl)",
-            "openRepository(repoUrl)",
-            "navigateToNextCaseStudy(nextSlug)"
+            "onSelectFlowNode(nodeId)",
+            "selectedNodeId (controlled)",
+            "onCopyEmail()"
           ]
         }
       ],
@@ -117,25 +117,92 @@
         "commentSection",
         "clapOrLikeCounter",
         "liveAiPlayground",
-        "relatedBlogPosts"
+        "relatedBlogPosts",
+        "mdxContent"
       ]
     },
-    "key_components": [
-      "Tabs",
-      "Card",
-      "Badge",
-      "Button",
-      "Separator",
-      "Bounded System Flow Diagram (HTML/SVG)"
-    ],
-    "ai_touchpoint": "none (Documents applied AI architectures such as Google GenAI async pipelines and Inngest resume ranking workflows statically—zero runtime LLM calls)"
+    "states": ["default", "loading", "error"],
+    "navigates_to": ["/", "/systems/[slug]"],
+    "key_components": ["Tabs", "Card", "Badge", "Button", "Separator", "Sheet", "Bounded System Flow Diagram (HTML)"],
+    "ai_touchpoint": "none (documents applied AI architectures statically; zero runtime LLM calls)",
+    "stitch_files": {
+      "png": "screens/02-project-case-study.png",
+      "html": "screens/02-project-case-study.html",
+      "note": "Designed for MeawTube. All four slugs reuse the same layout."
+    }
   },
   {
-    "id": "03-resume-viewer",
+    "id": "03-experience-timeline",
+    "name": "Technical Experience & History Timeline",
+    "category": "core_loop",
+    "route": "/experience",
+    "user_goal": "Read the full professional history with architectural highlights per role, and jump from each role to the verified case study that proves it.",
+    "layout_structure": "Desktop: sticky left rail (back link, handle, name, headline, location, View Resume PDF, Copy Email, chips, Timeline links) beside a column with breadcrumb, H1, intro, bordered timeline of roles (period, role, kind tag, summary, bullets, Verified Artifacts chips), Education & Foundations block, and a Resume link card. Mobile: sticky header with Sheet.",
+    "view_dto": {
+      "entities": [
+        {
+          "name": "ExperienceEntry",
+          "fields": {
+            "id": "string",
+            "role": "string",
+            "organization": "string",
+            "period": "string",
+            "kindLabel": "string",
+            "summary": "string",
+            "architecturalHighlights": "string[]",
+            "verifiedArtifacts": "CaseStudyRef[]"
+          },
+          "actions": []
+        },
+        {
+          "name": "EducationEntry",
+          "fields": {
+            "degree": "string",
+            "institution": "string",
+            "detail": "string | undefined",
+            "graduationYear": "string"
+          },
+          "actions": []
+        },
+        {
+          "name": "EngineerProfileHero",
+          "fields": {
+            "fullName": "string",
+            "handle": "string",
+            "headline": "string",
+            "location": "string",
+            "email": "string",
+            "github": "ArtifactLink",
+            "linkedin": "ArtifactLink"
+          },
+          "actions": ["onCopyEmail()", "copied (controlled)"]
+        }
+      ],
+      "anti_fields": [
+        "skillPercentageBars",
+        "starRatings",
+        "fakeTestimonials",
+        "unverifiedVanityMetrics",
+        "linkedinRecommendations"
+      ]
+    },
+    "states": ["default", "loading", "error"],
+    "navigates_to": ["/", "/systems/[slug]", "/resume"],
+    "key_components": ["Card", "Badge", "Button", "Separator", "Sheet", "Tooltip"],
+    "ai_touchpoint": "none",
+    "stitch_files": {
+      "png": "screens/03-experience-timeline.png",
+      "html": "screens/03-experience-timeline.html",
+      "note": "NEW since the old manifest. Exported as 03_technical_experience_professional_history_timeline."
+    }
+  },
+  {
+    "id": "04-resume-viewer",
     "name": "Direct Resume Preview & Download",
     "category": "supporting",
+    "route": "/resume",
     "user_goal": "View or download Ahmad's formatted PDF resume immediately without filling out a lead-capture form.",
-    "layout_structure": "Minimal top action bar (Back to Portfolio, Download PDF, Copy Email) above an embedded responsive PDF frame with fallback direct download trigger.",
+    "layout_structure": "Desktop: sticky left document rail (back link, DOCUMENT ASSET label, file title, description, file name and updated line, Download PDF, Copy Email, chips) beside a column with breadcrumb, H1, Open in New Tab, a paper-style PDF preview frame with file path and page count, and a fallback line with a direct static link. Mobile: sticky header with Sheet.",
     "view_dto": {
       "entities": [
         {
@@ -144,26 +211,34 @@
             "fileName": "string",
             "pdfUrl": "string",
             "lastUpdated": "string",
-            "email": "string"
+            "email": "string",
+            "github": "ArtifactLink",
+            "linkedin": "ArtifactLink",
+            "pageCount": "number",
+            "previewContent": "ResumePreviewContent (mock-only)"
           },
-          "actions": [
-            "downloadPdf()",
-            "copyEmailToClipboard()",
-            "navigateBack()"
-          ]
+          "actions": ["onCopyEmail()", "copied (controlled)"]
         }
       ],
       "anti_fields": ["emailGateForm", "recruiterSurvey", "trackingPixelModal"]
     },
-    "key_components": ["Button", "Card", "Tooltip"],
-    "ai_touchpoint": "none"
+    "states": ["default", "loading", "error"],
+    "navigates_to": ["/"],
+    "key_components": ["Button", "Card", "Tooltip", "Badge", "Sheet"],
+    "ai_touchpoint": "none",
+    "stitch_files": {
+      "png": "screens/04-resume-viewer.png",
+      "html": "screens/04-resume-viewer.html",
+      "note": "Was 03 in the old manifest. Exported as 04_direct_resume_preview_download."
+    }
   },
   {
-    "id": "04-not-found-fallback",
+    "id": "05-not-found-fallback",
     "name": "Explicit Missing Artifact / 404 Guardrail",
     "category": "supporting",
+    "route": "/not-found",
     "user_goal": "Recover cleanly if an outdated or mistyped case study slug is visited, reinforcing system reliability rather than showing a generic dead end.",
-    "layout_structure": "Centered single-column card displaying exact missing route status and direct links to valid case studies and the home index.",
+    "layout_structure": "Minimal top bar (handle, Systems Index link) above a centered single-column card with a 404 tag, heading, explanation, a bordered list of available validated systems with their paths, and a Return to Systems Index button.",
     "view_dto": {
       "entities": [
         {
@@ -171,14 +246,21 @@
           "fields": {
             "statusCode": "404",
             "message": "string",
-            "availableCaseStudies": "Array<{ slug: string; title: string }>"
+            "availableCaseStudies": "Array<{ slug; title; path }>"
           },
-          "actions": ["navigateHome()", "navigateToCaseStudy(slug)"]
+          "actions": []
         }
       ],
       "anti_fields": ["cuteMascotIllustration", "searchBarWithExternalApi"]
     },
+    "states": ["default"],
+    "navigates_to": ["/", "/systems/[slug]"],
     "key_components": ["Card", "Button", "Badge"],
-    "ai_touchpoint": "none"
+    "ai_touchpoint": "none",
+    "stitch_files": {
+      "png": "screens/05-not-found-fallback.png",
+      "html": "screens/05-not-found-fallback.html",
+      "note": "Was 04 in the old manifest. Implement as app/not-found.tsx, not app/not-found/page.tsx."
+    }
   }
 ]

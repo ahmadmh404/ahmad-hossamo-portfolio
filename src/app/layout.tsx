@@ -19,13 +19,18 @@ export const metadata: Metadata = {
   description: "Engineering portfolio of Ahmad Hossamo",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetBrainsMono.variable} h-full antialiased`}
+      dir="ltr"
+      className={`${inter.variable} ${jetBrainsMono.variable} bg-background`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="font-sans antialiased">{children}</body>
     </html>
   );
 }

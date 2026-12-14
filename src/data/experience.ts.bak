@@ -1,0 +1,54 @@
+import type { RawExperienceEntry } from "./schema";
+
+/**
+ * Experience entries - ordered list (display order = array order).
+ * Each entry references case studies by slug only (verifiedArtifactSlugs).
+ * The data layer will derive CaseStudyRef objects with titles from the case study entries.
+ */
+
+export const rawExperienceEntries: RawExperienceEntry[] = [
+  {
+    id: "freelance-fullstack-ai",
+    role: "Freelance Full-Stack & AI Engineer",
+    organization: "Independent",
+    period: "2023 - Present",
+    kindLabel: "Independent",
+    summary:
+      "Deliver production full-stack and applied AI systems for clients. Focus on asynchronous pipelines, webhook reliability, and type-safe multi-tenant architectures.",
+    architecturalHighlights: [
+      "Designed event-driven AI processing pipelines with idempotent webhook handlers",
+      "Implemented token-bucket rate limiting and distributed caching for external API integrations",
+      "Built multi-tenant data isolation with row-level security and schema-per-tenant options",
+    ],
+    verifiedArtifactSlugs: ["meawtube", "ai-job-board", "clinewatch", "multi-tenant-saas"],
+  },
+  {
+    id: "highfive-cofounder",
+    role: "Co-Founder & Lead Product Engineer",
+    organization: "HIGHFIVE",
+    period: "2021 - 2023",
+    kindLabel: "Startup",
+    summary:
+      "Co-founded and led engineering for a B2B SaaS platform. Owned end-to-end product architecture, hiring, and delivery of a multi-tenant workspace product.",
+    architecturalHighlights: [
+      "Architected a real-time collaboration layer using WebSockets and CRDTs for conflict-free editing",
+      "Designed a plugin system with sandboxed execution for third-party extensions",
+      "Implemented usage-based billing with metering and idempotent webhook reconciliation",
+    ],
+    verifiedArtifactSlugs: [],
+  },
+  {
+    id: "icdl-instructor",
+    role: "ICDL Course Instructor",
+    organization: "ICDL Arabia",
+    period: "2020 - 2021",
+    kindLabel: "Education",
+    summary:
+      "Taught ICDL certification modules covering computer essentials, online collaboration, and database fundamentals to adult learners.",
+    architecturalHighlights: [
+      "Designed hands-on lab environments for database design and SQL fundamentals",
+      "Authored curriculum mapping ICDL modules to practical workplace scenarios",
+    ],
+    verifiedArtifactSlugs: [],
+  },
+];
