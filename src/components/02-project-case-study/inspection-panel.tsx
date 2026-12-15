@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import type { ReactNode } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { SystemFlowNode, TradeOff } from "@/types";
@@ -10,6 +11,7 @@ export interface InspectionPanelProps {
   tradeOffs: TradeOff[];
   codeSlot: ReactNode;
   proseSlot: ReactNode;
+  sectionIds: string[];
 }
 
 export function InspectionPanel({
@@ -17,7 +19,26 @@ export function InspectionPanel({
   tradeOffs,
   codeSlot,
   proseSlot,
+  sectionIds,
 }: InspectionPanelProps) {
+  const [tab, setTab] = React.useState("details");
+
+  React.useEffect(() => {
+    const jumpToSection = () => {
+      const id = window.location.hash.replace(/^#/, "");
+      if (!id || !sectionIds.includes(id)) {
+        return;
+      }
+      setTab("details");
+      window.requestAnimationFrame?.(() => {
+        document.getElementById(id)?.scrollIntoView?.();
+      });
+    };
+
+    jumpToSection();
+    window.addEventListener("hashchange", jumpToSection);
+    return () => window.removeEventListener("hashchange", jumpToSection);
+  }, [sectionIds]);
   return (
     <section
       id="inspection-panel"
@@ -27,7 +48,7 @@ export function InspectionPanel({
       <h2 id="inspection-heading" className="sr-only">
         Interactive System Inspection
       </h2>
-      <Tabs defaultValue="details" className="gap-0">
+      <Tabs value={tab} onValueChange={setTab} className="gap-0">
         <div className="flex items-center gap-2 px-4 pt-4 sm:px-6">
           <TabsList
             aria-label="System Inspection Views"

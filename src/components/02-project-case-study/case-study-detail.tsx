@@ -35,6 +35,7 @@ export function CaseStudyDetail({ caseStudy }: CaseStudyDetailProps) {
       <InspectionPanel
         nodes={caseStudy.systemFlowNodes}
         tradeOffs={caseStudy.keyTradeOffs}
+        sectionIds={caseStudy.sections.map((section) => section.id)}
         codeSlot={
           <CodeBlock
             filename={caseStudy.snippet.filename}

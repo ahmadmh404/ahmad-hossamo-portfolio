@@ -1,11 +1,14 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import { InspectionPanel } from "../inspection-panel";
 import type { ImplementationSnippet, SystemFlowNode, TradeOff } from "@/types";
 
-afterEach(() => cleanup());
+afterEach(() => {
+  cleanup();
+  window.history.pushState(null, "", window.location.pathname);
+});
 
 const nodes: SystemFlowNode[] = [
   {
@@ -46,6 +49,7 @@ function renderPanel() {
     <InspectionPanel
       nodes={nodes}
       tradeOffs={tradeOffs}
+      sectionIds={["problem", "failure-modes"]}
       codeSlot={
         <div data-testid="code-slot">
           <span>{snippet.filename}</span>
@@ -54,10 +58,10 @@ function renderPanel() {
         </div>
       }
       proseSlot={
-        <div data-testid="prose-slot">
+        <section id="problem" data-testid="prose-slot">
           <h3>Problem</h3>
           <p>Problem prose lives here.</p>
-        </div>
+        </section>
       }
     />,
   );
@@ -118,6 +122,45 @@ describe("InspectionPanel", () => {
     await user.click(screen.getByRole("tab", { name: "Problem, Failures & Data" }));
 
     expect(screen.getByText("Problem prose lives here.")).toBeInTheDocument();
+  });
+
+  it("activates the details tab when the hash names a section from another tab", async () => {
+    const user = userEvent.setup();
+    renderPanel();
+
+    await user.click(screen.getByRole("tab", { name: "System Flow Diagram" }));
+    expect(
+      screen.getByRole("tab", { name: "System Flow Diagram" }),
+    ).toHaveAttribute("aria-selected", "true");
+
+    window.history.pushState(null, "", "#problem");
+    act(() => {
+      window.dispatchEvent(new Event("hashchange"));
+    });
+
+    expect(
+      screen.getByRole("tab", { name: "Problem, Failures & Data" }),
+    ).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByText("Problem prose lives here.")).toBeInTheDocument();
+  });
+
+  it("leaves the selected tab alone when the hash is not a section", async () => {
+    const user = userEvent.setup();
+    renderPanel();
+
+    await user.click(screen.getByRole("tab", { name: "System Flow Diagram" }));
+
+    window.history.pushState(null, "", "#inspection-panel");
+    act(() => {
+      window.dispatchEvent(new Event("hashchange"));
+    });
+
+    expect(
+      screen.getByRole("tab", { name: "System Flow Diagram" }),
+    ).toHaveAttribute("aria-selected", "true");
+    expect(
+      screen.getByRole("tab", { name: "Problem, Failures & Data" }),
+    ).toHaveAttribute("aria-selected", "false");
   });
 
   it("keeps the code slot server rendered markup without browser highlighter hooks", async () => {
