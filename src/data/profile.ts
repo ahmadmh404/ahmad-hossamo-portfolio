@@ -18,6 +18,9 @@ export const rawProfile: RawProfile = {
   },
 };
 
+export const rawTimelineIntro =
+  "Production engineering timeline across applied AI pipelines, multi-tenant SaaS architecture, and technical instruction, linked directly to shipped systems.";
+
 export const rawEducation: RawEducation = {
   degree: "Bachelor in ICTE (IT)",
   institution: "Tartus University",

@@ -18,7 +18,7 @@ export const rawExperienceEntries: RawExperienceEntry[] = [
       "Worked with PostgreSQL, MongoDB, Prisma, Drizzle ORM, Node.js, and related technologies",
       "Applied performance optimization, caching, testing, and deployment practices",
     ],
-    verifiedArtifactSlugs: [],
+    verifiedArtifactSlugs: ["meawtube", "ai-powered-job-board"],
   },
   {
     id: "highfive-cofounder",

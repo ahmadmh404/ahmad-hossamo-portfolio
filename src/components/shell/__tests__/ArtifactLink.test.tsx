@@ -53,6 +53,50 @@ describe("ArtifactLink", () => {
     expect(container.querySelector("a")).toBeNull();
   });
 
+  it("renders an available link with the button appearance when asked", () => {
+    render(
+      <ArtifactLink
+        artifact={{ url: "https://example.com/repo", state: "available" }}
+        label="Open Repository"
+        buttonAppearance
+        className="bg-primary text-primary-foreground"
+      />,
+    );
+
+    const anchor = screen.getByRole("link", { name: "Open Repository" });
+    expect(anchor).toHaveAttribute("href", "https://example.com/repo");
+    expect(anchor).toHaveAttribute("target", "_blank");
+    expect(anchor).toHaveAttribute("rel", "noopener noreferrer");
+    expect(anchor).toHaveClass("h-9");
+    expect(anchor).toHaveClass("bg-primary");
+  });
+
+  it("keeps the default plain look for an available link without the button appearance", () => {
+    render(
+      <ArtifactLink
+        artifact={{ url: "https://example.com/demo", state: "available" }}
+        label="Live demo"
+      />,
+    );
+
+    const anchor = screen.getByRole("link", { name: "Live demo" });
+    expect(anchor).not.toHaveClass("h-9");
+  });
+
+  it("renders the pending badge with the button appearance height and no anchor", () => {
+    const { container } = render(
+      <ArtifactLink
+        artifact={{ url: null, state: "pending" }}
+        label="Open Live Demo"
+        buttonAppearance
+      />,
+    );
+
+    const badge = screen.getByText("Link pending");
+    expect(badge).toHaveClass("h-9");
+    expect(container.querySelector("a")).toBeNull();
+  });
+
   it("renders the pending badge when an available link has no url", () => {
     const { container } = render(
       <ArtifactLink

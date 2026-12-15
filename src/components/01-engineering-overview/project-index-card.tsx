@@ -12,10 +12,12 @@ export interface ProjectIndexCardProps {
 
 export function ProjectIndexCard({ project }: ProjectIndexCardProps) {
   return (
-    <article className="gap-2 rounded-md border border-border bg-card py-6 shadow-none ring-0">
-      <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2 px-6">
+    <article className="space-y-1 rounded-md border border-border bg-card p-6 shadow-none ring-0">
+      <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2 p-0">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <h3 className="text-lg font-medium leading-snug">{project.title}</h3>
+          <h3 className="text-lg font-semibold leading-snug">
+            {project.title}
+          </h3>
           {project.liveDemo.state === "available" ? (
             <Badge
               variant="default"
@@ -34,7 +36,7 @@ export function ProjectIndexCard({ project }: ProjectIndexCardProps) {
           Inspect Architecture →
         </Link>
       </CardHeader>
-      <CardContent className="flex flex-col gap-3 px-6">
+      <CardContent className="flex flex-col gap-3 p-0">
         <p className="max-w-prose text-sm leading-relaxed text-muted-foreground">
           {project.oneLineArchitectureHook}
         </p>

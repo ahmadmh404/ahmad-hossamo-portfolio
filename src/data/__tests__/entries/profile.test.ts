@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { rawProfile } from "@/data/profile";
+import { rawProfile, rawTimelineIntro } from "@/data/profile";
 
 describe("Raw Profile Entries - Traceability (AC-6)", () => {
   it("fullName matches project-doc.md", () => {
@@ -25,6 +25,12 @@ describe("Raw Profile Entries - Traceability (AC-6)", () => {
   it("summaryProse matches the amended spec wording", () => {
     expect(rawProfile.summaryProse).toBe(
       "Building asynchronous LLM pipelines, durable background queues, and type-safe backend systems.",
+    );
+  });
+
+  it("timeline intro matches the screen design sentence", () => {
+    expect(rawTimelineIntro).toBe(
+      "Production engineering timeline across applied AI pipelines, multi-tenant SaaS architecture, and technical instruction, linked directly to shipped systems.",
     );
   });
 
