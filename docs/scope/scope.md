@@ -68,16 +68,16 @@ Structured deep dives for MeawTube, AI-Powered Job Board, ClineWatch, and Multi-
 spec [0003](../specs/0001-portfolio-core/0003-case-study-pages.md) · part of [Portfolio Core umbrella](../specs/0001-portfolio-core/index.md)
 
 - [x] Design it (spec): /architect case study pages
-- [ ] Build it: /develop case study pages
-  - [ ] Dynamic route from slugs plus unknown slug fallback (AC-1)
-  - [ ] Page header plus tabbed area with tradeoffs and Shiki highlighted snippet (AC-2, AC-3)
-  - [ ] Ordered prose sections (AC-4)
-  - [ ] Next case study footer with systems anchor fallback (AC-5)
-  - [ ] Per page metadata plus screenshot comparison (AC-6)
-- [ ] Verify it: /check verify case study pages
-- [ ] Test it: /test case study pages
-- [ ] Review it (fresh model): /check review case study pages
-- [ ] Document it: /document case study pages
+- [x] Build it: /develop case study pages
+  - [x] Route from slugs with metadata, case study rail card, and header (AC-1, AC-2, AC-6)
+  - [x] Ordered prose sections and both footer branches (AC-4, AC-5)
+  - [x] Flow viewer live inside the tabbed area with tradeoffs (AC-3)
+  - [x] Server highlighted snippet in the code tab (AC-3, AC-6)
+  - [x] Tests, production build, and screenshot comparison (AC-6)
+- [x] Verify it: /check verify case study pages
+- [x] Test it: /test case study pages
+- [x] Review it (fresh model): /check review case study pages
+- [x] Document it: /document case study pages
 
 ### 6. Artifact Links & Inspectable Diagrams · in-progress
 
