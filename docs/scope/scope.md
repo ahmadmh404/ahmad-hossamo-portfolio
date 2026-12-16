@@ -115,9 +115,9 @@ spec [0006](../specs/0001-portfolio-core/0006-resume-page.md) · part of [Portfo
 
 - [x] Design it (spec): /architect downloadable resume
 - [ ] Build it: /develop downloadable resume
-  - [ ] Build time file existence and facts check (AC-3, AC-4)
-  - [ ] File present viewer, asset facts, and download button (AC-1, AC-4)
-  - [ ] Pending card with copy email button and mail link (AC-2)
+  - [x] Build time file existence and facts check (AC-3, AC-4)
+  - [x] File present viewer, asset facts, and download button (AC-1, AC-4)
+  - [x] Pending card with copy email button and mail link (AC-2)
   - [ ] Internal resume links plus both state checks and screenshot comparison (AC-3, AC-5)
 - [ ] Verify it: /check verify downloadable resume
 

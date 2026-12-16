@@ -163,8 +163,7 @@ export const caseStudyDetailSchema = z
       return requiredIds.every((id) => foundIds.includes(id));
     },
     {
-      message:
-        "sections must include problem and failure-modes in that order",
+      message: "sections must include problem and failure-modes in that order",
       path: ["sections"],
     },
   )
