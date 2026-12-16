@@ -27,12 +27,12 @@ export const rawCaseStudies: RawCaseStudyEntry[] = [
       "Tailwind CSS + shadcn/ui",
     ],
     liveDemo: {
-      url: null,
-      state: "pending",
+      url: "https://youtube-clone-chi-fawn.vercel.app/",
+      state: "available",
     },
     repo: {
-      url: null,
-      state: "pending",
+      url: "https://github.com/ahmadmh404/youtube-clone/tree/main",
+      state: "available",
     },
     systemFlowNodes: [
       {
@@ -181,8 +181,8 @@ export const rawCaseStudies: RawCaseStudyEntry[] = [
       "Tailwind CSS",
     ],
     liveDemo: {
-      url: null,
-      state: "pending",
+      url: "https://ai-powered-job-board-ten.vercel.app/",
+      state: "available",
     },
     repo: {
       url: "https://github.com/ahmadmh404/ai-powered-job-board",

@@ -39,10 +39,15 @@ describe("CaseStudyScreen (AC-1, AC-2, AC-3, AC-4, AC-5)", () => {
     expect(screen.queryByText("Tailwind CSS + shadcn/ui")).toBeNull();
   });
 
-  it("shows pending badges for the demo and repo actions", () => {
+  it("shows available demo and repo links for MeawTube", () => {
     render(<CaseStudyScreen data={data} />);
 
-    expect(screen.getAllByText("Link pending").length).toBe(2);
+    expect(
+      screen.getByRole("link", { name: "Open Live Demo" }),
+    ).toHaveAttribute("href", "https://youtube-clone-chi-fawn.vercel.app/");
+    expect(
+      screen.getByRole("link", { name: "Open Repository" }),
+    ).toHaveAttribute("href", "https://github.com/ahmadmh404/youtube-clone/tree/main");
   });
 
   it("uses the profile handle for the top bar and renders a copy email button", () => {
