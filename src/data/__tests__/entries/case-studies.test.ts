@@ -18,8 +18,10 @@ describe("Raw Case Study Entries - Traceability (AC-6)", () => {
     expect(cs.verifiedStack).toContain("Drizzle ORM + PostgreSQL");
     expect(cs.verifiedStack).toContain("Mux (video processing & delivery)");
     expect(cs.verifiedStack).toContain("Upstash Workflow (QStash)");
-    expect(cs.liveDemo.state).toBe("pending");
-    expect(cs.repo.state).toBe("pending");
+    expect(cs.liveDemo.state).toBe("available");
+    expect(cs.liveDemo.url).toBe("https://youtube-clone-chi-fawn.vercel.app/");
+    expect(cs.repo.state).toBe("available");
+    expect(cs.repo.url).toBe("https://github.com/ahmadmh404/youtube-clone/tree/main");
   });
 
   it("entry 1: AI-Powered Job Board", () => {
@@ -33,7 +35,8 @@ describe("Raw Case Study Entries - Traceability (AC-6)", () => {
     expect(cs.verifiedStack).toContain("Clerk");
     expect(cs.verifiedStack).toContain("Inngest");
     expect(cs.verifiedStack).toContain("Groq API");
-    expect(cs.liveDemo.state).toBe("pending");
+    expect(cs.liveDemo.state).toBe("available");
+    expect(cs.liveDemo.url).toBe("https://ai-powered-job-board-ten.vercel.app/");
     expect(cs.repo.state).toBe("available");
     expect(cs.repo.url).toBe(
       "https://github.com/ahmadmh404/ai-powered-job-board",

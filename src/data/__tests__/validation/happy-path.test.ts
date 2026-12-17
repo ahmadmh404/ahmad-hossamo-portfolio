@@ -38,11 +38,11 @@ describe("Data Layer - Happy Path (AC-1, AC-3)", () => {
     expect(caseStudies[1]!.slug).toBe("ai-powered-job-board");
   });
 
-  it("exports validated resume asset (pending state per AC-7)", () => {
+  it("exports validated resume asset (PDF present state)", () => {
     expect(resumeAsset).toBeDefined();
     expect(resumeAsset.fileName).toBe("ahmad-hossamo-resume.pdf");
     expect(resumeAsset.pdfUrl).toBe("/resume.pdf");
-    expect(resumeAsset.lastUpdated).toBeNull();
-    expect(resumeAsset.pageCount).toBeNull();
+    expect(resumeAsset.lastUpdated).toBe("2026-11-01");
+    expect(resumeAsset.pageCount).toBe(2);
   });
 });
