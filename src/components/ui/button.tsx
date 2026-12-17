@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "default" | "secondary" | "destructive" | "outline" | "ghost";
-  size?: "default" | "sm" | "lg" | "icon-lg";
+  size?: "default" | "sm" | "lg";
   asChild?: boolean;
   children?: React.ReactNode;
 }
@@ -26,7 +26,6 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(({ className, va
         size === "default" && "h-11 px-4 py-2",
         size === "sm" && "h-9 rounded-md px-3",
         size === "lg" && "h-11 rounded-md px-8",
-        size === "icon-lg" && "h-9 w-9 p-0",
         className
       )}
       {...props}

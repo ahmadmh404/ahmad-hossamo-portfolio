@@ -1,6 +1,4 @@
 import { z } from "zod";
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 
 import type {
   EngineerProfileHero,
@@ -32,13 +30,6 @@ import {
   rawCaseStudyEntrySchema,
   rawResumeAssetSchema,
 } from "./schema";
-
-/* ------------------------------------------------------------------ */
-/* Build time file existence check                                    */
-/* ------------------------------------------------------------------ */
-
-const resumePdfPath = join(process.cwd(), "public", "resume.pdf");
-export const resumeFileExists: boolean = existsSync(resumePdfPath);
 
 /* ------------------------------------------------------------------ */
 /* Validation helpers                                                  */

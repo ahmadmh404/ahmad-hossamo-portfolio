@@ -9,15 +9,15 @@ import type { RawResumeAsset } from "./schema";
 export const rawResumeAsset: RawResumeAsset = {
   fileName: "ahmad-hossamo-resume.pdf",
   pdfUrl: "/resume.pdf",
-  lastUpdated: "2026-11-01",
+  lastUpdated: null,
   email: "ahmadhossamo789@gmail.com",
   github: {
     url: "https://github.com/ahmadhossamo",
-    state: "available",
+    state: "available"
   },
   linkedin: {
-    url: "https://www.linkedin.com/in/ahmad-mustafa-houssamo",
-    state: "available",
+    url: null,
+    state: "pending"
   },
-  pageCount: 2,
+  pageCount: null
 };

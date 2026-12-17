@@ -37,19 +37,19 @@ Inline rationale: the PDF file is an owed input, not a build blocker. A hard bui
 
 **API surface**:
 
-| Route     | Reads                                                                     | Interactive leaves                                  |
-| --------- | ------------------------------------------------------------------------- | --------------------------------------------------- |
+| Route | Reads | Interactive leaves |
+|---|---|---|
 | `/resume` | resume asset entry, profile email and social links, file existence result | copy email button (child 0005) in the pending state |
 
 **Value sourcing**:
 
-| Action                     | Value produced or shown                | Source                                                                           |
-| -------------------------- | -------------------------------------- | -------------------------------------------------------------------------------- |
-| Embed the viewer           | the PDF address inside the frame       | resume asset PDF path, signed by the build time existence check                  |
-| Render the download button | the same PDF file as a download        | resume asset PDF path, file present state only                                   |
-| Render asset facts         | file name, updated text, page count    | resume asset entry fields, supplied with the PDF file                            |
-| Render the pending card    | message plus contact actions           | fixed wording in this spec, email from the profile entry                         |
-| Decide the state           | present or pending for the whole build | filesystem check for `public/resume.pdf` in the resume data module at build time |
+| Action | Value produced or shown | Source |
+|---|---|---|
+| Embed the viewer | the PDF address inside the frame | resume asset PDF path, signed by the build time existence check |
+| Render the download button | the same PDF file as a download | resume asset PDF path, file present state only |
+| Render asset facts | file name, updated text, page count | resume asset entry fields, supplied with the PDF file |
+| Render the pending card | message plus contact actions | fixed wording in this spec, email from the profile entry |
+| Decide the state | present or pending for the whole build | filesystem check for `public/resume.pdf` in the resume data module at build time |
 
 **Key invariants**:
 

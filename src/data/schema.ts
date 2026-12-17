@@ -158,27 +158,39 @@ export const caseStudyDetailSchema = z
   })
   .refine(
     (data) => {
-      const requiredIds = ["problem", "failure-modes"];
+      const requiredIds = [
+        "problem",
+        "architecture-decisions",
+        "failure-modes",
+      ];
       const foundIds = data.sections.map((s) => s.id);
       return requiredIds.every((id) => foundIds.includes(id));
     },
     {
-      message: "sections must include problem and failure-modes in that order",
+      message:
+        "sections must include problem, architecture-decisions, and failure-modes in that order",
       path: ["sections"],
     },
   )
   .refine(
     (data) => {
-      const requiredIds = ["problem", "failure-modes"];
+      const requiredIds = [
+        "problem",
+        "architecture-decisions",
+        "failure-modes",
+      ];
       const foundIds = data.sections.map((s) => s.id);
       const indices = requiredIds.map((id) => foundIds.indexOf(id));
       const first = indices[0];
       const second = indices[1];
-      if (first === undefined || second === undefined) return false;
-      return first < second;
+      const third = indices[2];
+      if (first === undefined || second === undefined || third === undefined)
+        return false;
+      return first < second && second < third;
     },
     {
-      message: "sections must appear in order: problem, failure-modes",
+      message:
+        "sections must appear in order: problem, architecture-decisions, failure-modes",
       path: ["sections"],
     },
   )

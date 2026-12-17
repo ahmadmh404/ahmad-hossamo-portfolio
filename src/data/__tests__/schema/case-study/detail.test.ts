@@ -131,7 +131,7 @@ describe("CaseStudyDetail Schema (AC-1, AC-3)", () => {
     }
   });
 
-  it("accepts case study without an architecture-decisions section", () => {
+  it("rejects case study missing required section 'architecture-decisions'", () => {
     const result = caseStudyDetailSchema.safeParse({
       ...validCaseStudy,
       sections: [
@@ -155,7 +155,12 @@ describe("CaseStudyDetail Schema (AC-1, AC-3)", () => {
         },
       ],
     });
-    expect(result.success).toBe(true);
+    expect(result.success).toBe(false);
+    if (!result.success) {
+      expect(result.error.issues[0]!.message).toMatch(
+        /must include problem, architecture-decisions, and failure-modes/,
+      );
+    }
   });
 
   it("rejects case study missing required section 'failure-modes'", () => {
@@ -185,7 +190,7 @@ describe("CaseStudyDetail Schema (AC-1, AC-3)", () => {
     expect(result.success).toBe(false);
     if (!result.success) {
       expect(result.error.issues[0]!.message).toMatch(
-        /must include problem and failure-modes/,
+        /must include problem, architecture-decisions, and failure-modes/,
       );
     }
   });
@@ -246,7 +251,9 @@ describe("CaseStudyDetail Schema (AC-1, AC-3)", () => {
     });
     expect(result.success).toBe(false);
     if (!result.success) {
-      expect(result.error.issues[0]!.message).toMatch(/unique/);
+      expect(result.error.issues[0]!.message).toMatch(
+        /must include problem, architecture-decisions, and failure-modes/,
+      );
     }
   });
 

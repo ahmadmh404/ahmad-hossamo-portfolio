@@ -35,10 +35,11 @@ describe("Data Layer - Case Study Firm Minimums (AC-3)", () => {
     }
   });
 
-  it("each case study has required sections: problem, failure-modes", () => {
+  it("each case study has required sections: problem, architecture-decisions, failure-modes", () => {
     for (const cs of caseStudies) {
       const sectionIds = cs.sections.map((s) => s.id);
       expect(sectionIds).toContain("problem");
+      expect(sectionIds).toContain("architecture-decisions");
       expect(sectionIds).toContain("failure-modes");
     }
   });
@@ -47,9 +48,11 @@ describe("Data Layer - Case Study Firm Minimums (AC-3)", () => {
     for (const cs of caseStudies) {
       const indices = [
         cs.sections.findIndex((s) => s.id === "problem"),
+        cs.sections.findIndex((s) => s.id === "architecture-decisions"),
         cs.sections.findIndex((s) => s.id === "failure-modes"),
       ];
       expect(indices[0]!).toBeLessThan(indices[1]!);
+      expect(indices[1]!).toBeLessThan(indices[2]!);
     }
   });
 

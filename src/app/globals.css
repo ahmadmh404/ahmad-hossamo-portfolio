@@ -23,39 +23,6 @@
   --ring: #52525b;
   --destructive: #b91c1c;
   --destructive-foreground: #fafafa;
-  --shiki-light: #24292e;
-  --shiki-dark: #24292e;
-  --shiki-constant: #005cc5;
-  --shiki-string: #032f62;
-  --shiki-comment: #6a737d;
-  --shiki-keyword: #d73a49;
-  --shiki-parameter: #005cc5;
-  --shiki-function: #6f42c1;
-  --shiki-boolean: #d73a49;
-  --shiki-number: #005cc5;
-  --shiki-variable: #24292e;
-  --shiki-punctuation: #24292e;
-  --shiki-property-constant: #005cc5;
-  --shiki-label: #005cc5;
-  --shiki-inserted: #22863a;
-  --shiki-deleted: #b62324;
-  --shiki-annotation: #24292e;
-  --shiki-directive: #e36209;
-  --shiki-tag: #d73a49;
-  --shiki-attribute: #005cc5;
-  --shiki-quoted: #22863a;
-  --shiki-selector: #24292e;
-  --shiki-unit: #005cc5;
-  --shiki-meta: #6a737d;
-  --shiki-important: #d73a49;
-  --shiki-inserted-specific: #22863a;
-  --shiki-deleted-specific: #b62324;
-  --shiki-selector-class: #24292e;
-  --shiki-selector-pseudo-class: #24292e;
-  --shiki-selector-attribute: #005cc5;
-  --shiki-selector-id: #005cc5;
-  --shiki-bg-color: #ffffff;
-  --shiki-foreground: #24292e;
 
   --spacing-gutter-xs: 4px;
   --spacing-gutter-sm: 8px;
@@ -71,39 +38,6 @@
 
 .dark {
   color-scheme: dark;
-  --shiki-light: #fafafa;
-  --shiki-dark: #fafafa;
-  --shiki-constant: #7dcfff;
-  --shiki-string: #a6e22e;
-  --shiki-comment: #7f848e;
-  --shiki-keyword: #ff6feb;
-  --shiki-parameter: #7dcfff;
-  --shiki-function: #c3e88d;
-  --shiki-boolean: #ff6feb;
-  --shiki-number: #f7768e;
-  --shiki-variable: #fafafa;
-  --shiki-punctuation: #e4e4e7;
-  --shiki-property-constant: #7dcfff;
-  --shiki-label: #7dcfff;
-  --shiki-inserted: #a6e22e;
-  --shiki-deleted: #f7768e;
-  --shiki-annotation: #e4e4e7;
-  --shiki-directive: #ff9e64;
-  --shiki-tag: #ff6feb;
-  --shiki-attribute: #7dcfff;
-  --shiki-quoted: #a6e22e;
-  --shiki-selector: #e4e4e7;
-  --shiki-unit: #f7768e;
-  --shiki-meta: #7f848e;
-  --shiki-important: #ff6feb;
-  --shiki-inserted-specific: #a6e22e;
-  --shiki-deleted-specific: #f7768e;
-  --shiki-selector-class: #e4e4e7;
-  --shiki-selector-pseudo-class: #e4e4e7;
-  --shiki-selector-attribute: #7dcfff;
-  --shiki-selector-id: #7dcfff;
-  --shiki-bg-color: #111113;
-  --shiki-foreground: #fafafa;
   --background: #09090b;
   --foreground: #fafafa;
   --card: #111113;
@@ -201,26 +135,4 @@
     @apply bg-background text-foreground;
     font-family: var(--font-sans);
   }
-}
-
-/* Shiki blocks carry an inline theme background. The gray code panel owns
-   the surface, so the highlighted block itself stays transparent. */
-.shiki {
-  background-color: transparent !important;
-}
-
-.thin-scrollbar {
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--muted-foreground) 55%, transparent)
-    transparent;
-}
-.thin-scrollbar::-webkit-scrollbar {
-  height: 4px;
-}
-.thin-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
-}
-.thin-scrollbar::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--muted-foreground) 55%, transparent);
-  border-radius: 9999px;
 }
