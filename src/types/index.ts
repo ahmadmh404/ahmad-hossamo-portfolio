@@ -158,8 +158,7 @@ export interface FlowViewerProps {
 
 export interface CaseStudyScreenData {
   caseStudy: CaseStudyDetail;
-  /** Mobile top bar handle plus the rail copy button email only. */
-  profile: Pick<EngineerProfileHero, "handle" | "email">;
+  profile: Pick<EngineerProfileHero, "email" | "github" | "linkedin">;
 }
 
 /* ------------------------------------------------------------------ */

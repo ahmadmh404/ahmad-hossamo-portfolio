@@ -53,7 +53,7 @@ export function MobileHeader({ handle, pageLinks }: MobileHeaderProps) {
             <nav aria-label="On this page" className="flex flex-col gap-4">
               {pageLinks.map((link) => (
                 <a
-                  key={link.label}
+                  key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
                   className="py-1 text-base hover:underline"
