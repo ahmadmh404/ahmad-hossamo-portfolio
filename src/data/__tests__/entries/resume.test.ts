@@ -10,12 +10,12 @@ describe("Raw Resume Asset - Traceability (AC-6)", () => {
     expect(rawResumeAsset.pdfUrl).toBe("/resume.pdf");
   });
 
-  it("lastUpdated is null (PDF not present yet per AC-7)", () => {
-    expect(rawResumeAsset.lastUpdated).toBeNull();
+  it("lastUpdated is 2026-11-01 (PDF present)", () => {
+    expect(rawResumeAsset.lastUpdated).toBe("2026-11-01");
   });
 
-  it("pageCount is null (PDF not present yet per AC-7)", () => {
-    expect(rawResumeAsset.pageCount).toBeNull();
+  it("pageCount is 2 (PDF present)", () => {
+    expect(rawResumeAsset.pageCount).toBe(2);
   });
 
   it("email matches project-doc.md", () => {
@@ -27,8 +27,10 @@ describe("Raw Resume Asset - Traceability (AC-6)", () => {
     expect(rawResumeAsset.github.url).toBe("https://github.com/ahmadhossamo");
   });
 
-  it("linkedin link is pending", () => {
-    expect(rawResumeAsset.linkedin.state).toBe("pending");
-    expect(rawResumeAsset.linkedin.url).toBeNull();
+  it("linkedin link is available", () => {
+    expect(rawResumeAsset.linkedin.state).toBe("available");
+    expect(rawResumeAsset.linkedin.url).toBe(
+      "https://www.linkedin.com/in/ahmad-mustafa-houssamo",
+    );
   });
 });

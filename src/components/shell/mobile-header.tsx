@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useState } from "react";
 import { Menu } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import Link from "next/link";
 
 export interface PageLink {
   label: string;
@@ -22,7 +23,7 @@ interface MobileHeaderProps {
 }
 
 export function MobileHeader({ handle, pageLinks }: MobileHeaderProps) {
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background lg:hidden">
@@ -52,14 +53,14 @@ export function MobileHeader({ handle, pageLinks }: MobileHeaderProps) {
             </div>
             <nav aria-label="On this page" className="flex flex-col gap-4">
               {pageLinks.map((link) => (
-                <a
-                  key={link.href}
+                <Link
+                  key={link.label}
                   href={link.href}
                   onClick={() => setOpen(false)}
                   className="py-1 text-base hover:underline"
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
             </nav>
           </SheetContent>

@@ -39,10 +39,10 @@ Note on the types file: its copy props describe a controlled mock button with no
 
 **API surface** (component props and one plain anchor):
 
-| Surface         | Inputs                       | Behavior                                                                                                     |
-| --------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Surface         | Inputs                       | Behavior                                                                                                                                                                            |
+| --------------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | CopyEmailButton | email text from profile data | idle shows the lucide Copy icon, copies on activation, shows the lucide Check icon and Copied label on success, shows selectable address text in place of the label area on failure |
-| Mail link       | email text from profile data | anchor with a `mailto:` address, no query fields                                                             |
+| Mail link       | email text from profile data | anchor with a `mailto:` address, no query fields                                                                                                                                    |
 
 **Value sourcing**:
 

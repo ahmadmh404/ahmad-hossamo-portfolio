@@ -65,16 +65,20 @@ DialogDescription.displayName = DialogPrimitive.Description.displayName;
 // Sheet-specific wrapper around Dialog
 const SheetProvider = Dialog;
 const SheetTrigger = DialogTrigger;
+
 const SheetContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
->(({ className, children, ...props }, ref) => (
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & { side?: "left" | "right" | "top" | "bottom" }
+>(({ className, children, side = "right", ...props }, ref) => (
   <DialogPortal>
     <DialogOverlay />
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
         "fixed z-50 grid w-full max-w-[450px] translate-y-[calc(100vh-var(--radix-dialog-content-height))] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=closed]:ease-out data-[state=open]:ease-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in data-[state=open]:slide-in-from-bottom-1 data-[state=open]:sm:slide-in-from-right-0 sm:rounded-lg sm:border sm:border-border sm:shadow-lg",
+        side === "left" && "sm:slide-in-from-left-0",
+        side === "top" && "sm:slide-in-from-top-0",
+        side === "bottom" && "sm:slide-in-from-bottom-0",
         className
       )}
       {...props}
@@ -91,7 +95,21 @@ SheetContent.displayName = DialogPrimitive.Content.displayName;
 
 const SheetTitle = DialogTitle;
 const SheetDescription = DialogDescription;
-const SheetClose = DialogClose;
+
+// SheetClose with render prop support (shadcn/ui compatible)
+const SheetClose = React.forwardRef<
+  React.ElementRef<typeof DialogPrimitive.Close>,
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Close> & {
+    render?: React.ReactElement;
+  }
+>(({ render, children, ...props }, ref) => {
+  if (render) {
+    const renderProps = render.props as Record<string, unknown>;
+    return React.createElement(render.type, { ...renderProps, ...props, onClick: () => {} });
+  }
+  return <DialogPrimitive.Close ref={ref} {...props}>{children}</DialogPrimitive.Close>;
+});
+SheetClose.displayName = DialogPrimitive.Close.displayName;
 
 export {
   SheetProvider,
