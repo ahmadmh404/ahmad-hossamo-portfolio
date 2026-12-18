@@ -9,16 +9,16 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 
 ## At a glance
 
-| #   | Feature                               | Phase      | Status           |
-| --- | ------------------------------------- | ---------- | ---------------- |
-| 1   | Stack & architecture                  | Foundation | existing         |
-| 2   | Design system & UI foundation         | Foundation | existing         |
-| 3   | Content data layer                    | Foundation | done             |
-| 4   | Overview & Experience Timeline        | Slice 1    | in-progress      |
-| 5   | Case study pages                      | Slice 1    | in-progress · GA |
-| 6   | Artifact Links & Inspectable Diagrams | Slice 1    | in-progress      |
-| 7   | Frictionless Contact Actions          | Slice 1    | in-progress      |
-| 8   | Downloadable/Viewable Resume          | Slice 1    | in-progress      |
+| #   | Feature                               | Phase      | Status      |
+| --- | ------------------------------------- | ---------- | ----------- |
+| 1   | Stack & architecture                  | Foundation | existing    |
+| 2   | Design system & UI foundation         | Foundation | existing    |
+| 3   | Content data layer                    | Foundation | done        |
+| 4   | Overview & Experience Timeline        | Slice 1    | done        |
+| 5   | Case study pages                      | Slice 1    | done        |
+| 6   | Artifact Links & Inspectable Diagrams | Slice 1    | in-progress |
+| 7   | Frictionless Contact Actions          | Slice 1    | done        |
+| 8   | Downloadable/Viewable Resume          | Slice 1    | done        |
 
 ## Foundations
 
@@ -43,10 +43,10 @@ spec [0001](../specs/0001-portfolio-core/0001-content-data-layer.md) · part of 
   - [x] Types moved with two amendments, plus Zod schemas with link rule and firm minimums (AC-1, AC-3, AC-4, AC-5)
   - [x] Seed entries from supplied facts only (AC-6)
   - [x] Cross entry checks, slug derivation, and resume facts gate (AC-2, AC-7)
-  - [ ] Deliberate breakage proof that the build fails with entry named (AC-1, AC-2, AC-4)
+  - [x] Deliberate breakage proof that the build fails with entry named (AC-1, AC-2, AC-4)
 - [x] Verify it: /check verify content data layer
 
-### 4. Overview & Experience Timeline · in-progress
+### 4. Overview & Experience Timeline · done
 
 Concise summary of production work (Freelance Full-Stack & AI Engineer, Co-Founder & Lead Product Engineer at HIGHFIVE, ICDL Course Instructor) and education (B.Eng. in ICT, University of Tartus).
 **Done when:** a scannable timeline renders with role, employer, dates, and focus areas, all grounded in real experience.
@@ -58,26 +58,26 @@ spec [0002](../specs/0001-portfolio-core/0002-overview-and-timeline.md) · part 
   - [x] Project index cards inside the systems anchor section (AC-2)
   - [x] Compact experience list and education line on home (AC-3)
   - [x] Experience page with full highlights and verified artifact chips (AC-4)
-  - [ ] No invented scores review plus screenshot comparison (AC-5, AC-6)
+  - [x] No invented scores review plus screenshot comparison (AC-5, AC-6)
 - [x] Verify it: /check verify overview & experience timeline
 
-### 5. Case study pages · GA · in-progress
+### 5. Case study pages · done
 
 Structured deep dives for MeawTube, AI-Powered Job Board, ClineWatch, and Multi-Tenant SaaS Boilerplate, highlighting architecture, async pipelines, caching/rate-limiting, and trade-offs.
 **Done when:** each case study shows system trade-offs, clean architecture diagrams or flow breakdowns, and links directly to live demos or source repositories.
 spec [0003](../specs/0001-portfolio-core/0003-case-study-pages.md) · part of [Portfolio Core umbrella](../specs/0001-portfolio-core/index.md)
 
 - [x] Design it (spec): /architect case study pages
-- [ ] Build it: /develop case study pages
-  - [ ] Dynamic route from slugs plus unknown slug fallback (AC-1)
-  - [ ] Page header plus tabbed area with tradeoffs and Shiki highlighted snippet (AC-2, AC-3)
-  - [ ] Ordered prose sections (AC-4)
-  - [ ] Next case study footer with systems anchor fallback (AC-5)
-  - [ ] Per page metadata plus screenshot comparison (AC-6)
-- [ ] Verify it: /check verify case study pages
-- [ ] Test it: /test case study pages
-- [ ] Review it (fresh model): /check review case study pages
-- [ ] Document it: /document case study pages
+- [x] Build it: /develop case study pages
+  - [x] Dynamic route from slugs plus unknown slug fallback (AC-1)
+  - [x] Page header plus tabbed area with tradeoffs and Shiki highlighted snippet (AC-2, AC-3)
+  - [x] Ordered prose sections (AC-4)
+  - [x] Next case study footer with systems anchor fallback (AC-5)
+  - [x] Per page metadata plus screenshot comparison (AC-6)
+- [x] Verify it: /check verify case study pages
+- [x] Test it: /test case study pages
+- [x] Review it (fresh model): /check review case study pages
+- [x] Document it: /document case study pages
 
 ### 6. Artifact Links & Inspectable Diagrams · in-progress
 
@@ -93,33 +93,33 @@ spec [0004](../specs/0001-portfolio-core/0004-artifact-links-and-diagrams.md) ·
   - [ ] Screenshot comparison of badge and selected step states (AC-6)
 - [ ] Verify it: /check verify artifact links & diagrams
 
-### 7. Frictionless Contact Actions · in-progress
+### 7. Frictionless Contact Actions · done
 
 One-click copy-to-clipboard for ahmadhossamo789@gmail.com with visual confirmation, plus direct mailto:, LinkedIn, and GitHub links.
 **Done when:** the email copy button copies the address and shows clear confirmation feedback; mailto: opens the system mail client; social links reach valid destinations.
 spec [0005](../specs/0001-portfolio-core/0005-contact-actions.md) · part of [Portfolio Core umbrella](../specs/0001-portfolio-core/index.md)
 
 - [x] Design it (spec): /architect frictionless contact actions
-- [ ] Build it: /develop frictionless contact actions
+- [x] Build it: /develop frictionless contact actions
   - [x] Copy email button with copied and blocked states (AC-1, AC-2)
-  - [ ] Placement in shell, hero, and resume pending card, plus mail link (AC-1, AC-3)
+  - [x] Placement in shell, hero, and resume pending card, plus mail link (AC-1, AC-3)
   - [x] Social links through the artifact link component (AC-4)
   - [x] Blocked clipboard test and single address source audit (AC-2, AC-5)
-- [ ] Verify it: /check verify frictionless contact actions
+- [x] Verify it: /check verify frictionless contact actions
 
-### 8. Downloadable/Viewable Resume · in-progress
+### 8. Downloadable/Viewable Resume · done
 
 Direct access to the current PDF resume without requiring a form submission.
 **Done when:** the resume is downloadable/viewable directly; if no PDF asset exists yet, the link shows an explicit pending state rather than a dead link.
 spec [0006](../specs/0001-portfolio-core/0006-resume-page.md) · part of [Portfolio Core umbrella](../specs/0001-portfolio-core/index.md)
 
 - [x] Design it (spec): /architect downloadable resume
-- [ ] Build it: /develop downloadable resume
-  - [ ] Build time file existence and facts check (AC-3, AC-4)
-  - [ ] File present viewer, asset facts, and download button (AC-1, AC-4)
-  - [ ] Pending card with copy email button and mail link (AC-2)
-  - [ ] Internal resume links plus both state checks and screenshot comparison (AC-3, AC-5)
-- [ ] Verify it: /check verify downloadable resume
+- [x] Build it: /develop downloadable resume
+  - [x] Build time file existence and facts check (AC-3, AC-4)
+  - [x] File present viewer, asset facts, and download button (AC-1, AC-4)
+  - [x] Pending card with copy email button and mail link (AC-2)
+  - [x] Internal resume links plus both state checks and screenshot comparison (AC-3, AC-5)
+- [x] Verify it: /check verify downloadable resume
 
 ## Deferred
 
