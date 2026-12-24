@@ -88,8 +88,8 @@ spec [0004](../specs/0001-portfolio-core/0004-artifact-links-and-diagrams.md) ·
 - [x] Design it (spec): /architect artifact links & diagrams
 - [ ] Build it: /develop artifact links & diagrams
   - [x] Artifact link component with available, pending, and private states (AC-1, AC-2)
-  - [ ] Flow viewer with step buttons and detail panel (AC-3, AC-4)
-  - [ ] Mobile containment for viewer and code blocks (AC-5)
+  - [x] Flow viewer with step buttons and detail panel (AC-3, AC-4)
+  - [x] Mobile containment for viewer and code blocks (AC-5)
   - [ ] Screenshot comparison of badge and selected step states (AC-6)
 - [ ] Verify it: /check verify artifact links & diagrams
 

@@ -16,15 +16,15 @@ export function generateMetadata(): Metadata {
   };
 }
 
+const pageLinks: PageLink[] = [
+  { label: "Systems Index", href: "/#systems" },
+];
+
+const rail = (
+  <EngineerProfileHero profile={profile} pageLinks={pageLinks} />
+);
+
 export default function NotFoundPage() {
-  const pageLinks: PageLink[] = [
-    { label: "Systems Index", href: "/#systems" },
-  ];
-
-  const rail = (
-    <EngineerProfileHero profile={profile} pageLinks={pageLinks} />
-  );
-
   return (
     <div id="top" className="min-h-screen">
       <MobileHeader handle={profile.handle} pageLinks={pageLinks} />

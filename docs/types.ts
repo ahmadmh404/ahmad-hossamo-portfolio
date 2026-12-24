@@ -56,7 +56,6 @@ export interface EngineerProfileHero {
   email: string;
   github: ArtifactLink;
   linkedin: ArtifactLink;
-  resumePdfPath: string;
 }
 
 export interface ProjectIndexCard {
@@ -159,7 +158,8 @@ export interface FlowViewerProps {
 
 export interface CaseStudyScreenData {
   caseStudy: CaseStudyDetail;
-  profile: Pick<EngineerProfileHero, "email" | "github" | "linkedin">;
+  /** Mobile top bar handle plus the rail copy button email only. */
+  profile: Pick<EngineerProfileHero, "handle" | "email">;
 }
 
 /* ------------------------------------------------------------------ */
@@ -178,15 +178,6 @@ export interface ExperienceTimelineData {
 /* 04-resume-viewer                                                    */
 /* ------------------------------------------------------------------ */
 
-/** Mock-only content so the paper preview can be drawn without a real PDF.
- *  Removed at integration, when an <object>/<iframe> embeds the PDF. */
-export interface ResumePreviewContent {
-  summary: string;
-  experience: { role: string; period: string; blurb: string }[];
-  selectedSystems: { name: string; description: string }[];
-  education: { degree: string; institution: string; year: string };
-}
-
 export interface ResumeAsset {
   fileName: string;
   pdfUrl: string;
@@ -195,7 +186,6 @@ export interface ResumeAsset {
   github: ArtifactLink;
   linkedin: ArtifactLink;
   pageCount: number;
-  previewContent: ResumePreviewContent;
 }
 
 export interface ResumeViewerData {

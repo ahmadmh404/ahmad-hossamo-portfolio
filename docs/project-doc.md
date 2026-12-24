@@ -30,7 +30,7 @@ If a proposed feature entertains a casual visitor (like an animated particle bac
 ## Scope
 
 - **Overview & Experience Timeline:** Concise summary of production work (Freelance Full-Stack & AI Engineer, Co-Founder & Lead Product Engineer at HIGHFIVE, ICDL Course Instructor) and education (B.Eng. in ICT, University of Tartus).
-- **Proof-Backed Project Case Studies:** Structured deep dives for MeawTube, AI-Powered Job Board, ClineWatch, and Multi-Tenant SaaS Boilerplate, highlighting architecture, async pipelines, caching/rate-limiting, and trade-offs.
+- **Proof-Backed Project Case Studies:** Structured deep dives for MeawTube and AI-Powered Job Board, highlighting architecture, async pipelines, caching/rate-limiting, and trade-offs.
 - **Artifact Links & Inspectable Diagrams:** Direct links to live deployments and GitHub repositories, paired with clean system flow diagrams for each case study.
 - **Frictionless Contact Actions:** One-click copy-to-clipboard for `ahmadhossamo789@gmail.com` with visual confirmation, plus direct `mailto:`, LinkedIn, and GitHub links.
 - **Downloadable/Viewable Resume:** Direct access to the current PDF resume without requiring a form submission.
