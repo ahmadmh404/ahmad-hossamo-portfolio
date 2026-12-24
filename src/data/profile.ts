@@ -3,13 +3,13 @@ import type { RawProfile, RawEducation } from "./schema";
 export const rawProfile: RawProfile = {
   fullName: "Ahmad Hossamo",
   handle: "ahmad.hossamo",
-  headline: "Co-Founder & Technical Leader",
+  headline: "AI-Enabled Software Engineer · Full-Stack & AI Integrations",
   location: "Tartus, Syria",
   summaryProse:
     "Building asynchronous LLM pipelines, durable background queues, and type-safe backend systems.",
   email: "ahmadhossamo789@gmail.com",
   github: {
-    url: "https://github.com/ahmadhossamo",
+    url: "https://github.com/ahmadmh404",
     state: "available",
   },
   linkedin: {

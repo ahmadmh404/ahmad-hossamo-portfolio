@@ -10,8 +10,8 @@ describe("Raw Profile Entries - Traceability (AC-6)", () => {
     expect(rawProfile.email).toBe("ahmadhossamo789@gmail.com");
   });
 
-  it("headline reflects Co-Founder & Technical Leader role from scope.md", () => {
-    expect(rawProfile.headline).toBe("Co-Founder & Technical Leader");
+  it("headline reflects the current engineering focus", () => {
+    expect(rawProfile.headline).toBe("AI-Enabled Software Engineer · Full-Stack & AI Integrations");
   });
 
   it("location is Tartus, Syria (supplied fact)", () => {
@@ -36,7 +36,7 @@ describe("Raw Profile Entries - Traceability (AC-6)", () => {
 
   it("github link is available with correct URL", () => {
     expect(rawProfile.github.state).toBe("available");
-    expect(rawProfile.github.url).toBe("https://github.com/ahmadhossamo");
+    expect(rawProfile.github.url).toBe("https://github.com/ahmadmh404");
   });
 
   it("linkedin link is available with correct URL", () => {

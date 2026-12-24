@@ -10,8 +10,8 @@ describe("Raw Resume Asset - Traceability (AC-6)", () => {
     expect(rawResumeAsset.pdfUrl).toBe("/resume.pdf");
   });
 
-  it("lastUpdated is 2026-11-01 (PDF present)", () => {
-    expect(rawResumeAsset.lastUpdated).toBe("2026-11-01");
+  it("lastUpdated is 2026-12-24 (PDF present)", () => {
+    expect(rawResumeAsset.lastUpdated).toBe("2026-12-24");
   });
 
   it("pageCount is 2 (PDF present)", () => {
@@ -24,7 +24,7 @@ describe("Raw Resume Asset - Traceability (AC-6)", () => {
 
   it("github link is available", () => {
     expect(rawResumeAsset.github.state).toBe("available");
-    expect(rawResumeAsset.github.url).toBe("https://github.com/ahmadhossamo");
+    expect(rawResumeAsset.github.url).toBe("https://github.com/ahmadmh404");
   });
 
   it("linkedin link is available", () => {

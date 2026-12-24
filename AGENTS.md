@@ -39,3 +39,32 @@ Tracer Bullet (vertical slices; each feature built end to end through every laye
 - Artifact links: the Zod schema in the data layer is the main guard for the available state. The check in `src/components/shell/artifact-link.tsx` stays as a second guard at render time.
 - Home experience: compact headings show role only. Organization belongs to the later experience page. Periods use the years only format from `formatExperiencePeriod` in `src/components/01-engineering-overview/experience-entry.tsx`, with abbreviated months and one shared year when both ends fall in the same year. Raw period strings in `src/data/experience.ts` stay unchanged.
 - Rail count: there is no `systemsCount` export. The home screen counts the project list length (`data.projects.length`) for the Selected Systems jump link.
+
+
+## Code Robustness & Maintainability
+
+Treat all code as asynchronous communication with future developers. Optimize for clarity of intent, strict boundaries, and resilience against accidental misuse.
+
+### 1. Communicate Intent Clearly
+
+• Self-Documenting Constructs: Choose data structures, types, and control flows that express why the code exists, not just what it does.
+• Principle of Least Surprise: Follow standard language idioms and predictable naming. Avoid clever one-liners, hidden side effects, or unexpected mutations.
+• Comments Explain "Why": Do not write comments that narrate the syntax. Reserve comments for business context, trade-offs, non-obvious edge cases, and architectural constraints.
+
+### 2. Constrain Types & Make Illegal States Unrepresentable
+
+• Tighten Data Boundaries: Never use loose primitives (like raw strings, generic dictionaries, or untyped objects) when a domain-specific type, enum, union, or structured object can enforce valid values.
+• Explicit Nullability: Treat optional or nullable values as explicit edge cases. Narrow types early at system boundaries so core business logic operates on guaranteed, valid data.
+• Immutability by Default: Prefer immutable data structures and read-only properties unless mutation is strictly required by the domain.
+
+### 3. Protect Invariants & Encapsulate State
+
+• Validate at Construction: Enforce domain invariants when an object or entity is created so it cannot exist in a half-initialized or invalid state.
+• Minimize Public Surface Area: Expose only the minimal interface required by callers. Hide internal representations so future maintainers can refactor internals without breaking consumers.
+• Single Responsibility: Keep functions, modules, and classes focused on one cohesive concept. Split logic when a unit requires complex conditional branching to handle unrelated behaviors.
+
+### 4. Design for Safe Evolution
+
+• Loose Coupling: Depend on narrow interfaces or abstractions rather than concrete implementations across module boundaries.
+• Fail Fast & Loudly: Surface invalid states, broken assumptions, and boundary errors immediately with descriptive, actionable error types rather than silently falling back or returning ambiguous defaults.
+• Tests as Living Documentation: Write deterministic tests that verify observable behavior and edge-case invariants rather than brittle internal implementation details.

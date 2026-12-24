@@ -14,7 +14,7 @@ describe("Data Layer - Happy Path (AC-1, AC-3)", () => {
     expect(profile.handle).toBe("ahmad.hossamo");
     expect(profile.email).toBe("ahmadhossamo789@gmail.com");
     expect(profile.github.state).toBe("available");
-    expect(profile.github.url).toBe("https://github.com/ahmadhossamo");
+    expect(profile.github.url).toBe("https://github.com/ahmadmh404");
     expect(profile.linkedin.state).toBe("available");
   });
 
@@ -42,7 +42,7 @@ describe("Data Layer - Happy Path (AC-1, AC-3)", () => {
     expect(resumeAsset).toBeDefined();
     expect(resumeAsset.fileName).toBe("ahmad-hossamo-resume.pdf");
     expect(resumeAsset.pdfUrl).toBe("/resume.pdf");
-    expect(resumeAsset.lastUpdated).toBe("2026-11-01");
+    expect(resumeAsset.lastUpdated).toBe("2026-12-24");
     expect(resumeAsset.pageCount).toBe(2);
   });
 });

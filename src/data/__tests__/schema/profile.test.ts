@@ -10,7 +10,7 @@ describe("EngineerProfileHero Schema (AC-1)", () => {
     summaryProse: "Experienced developer...",
     email: "ahmadhossamo789@gmail.com",
     github: {
-      url: "https://github.com/ahmadhossamo",
+      url: "https://github.com/ahmadmh404",
       state: "available" as const,
     },
     linkedin: {

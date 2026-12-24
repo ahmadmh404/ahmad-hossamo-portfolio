@@ -1,36 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ahmad Hossamo: Engineering Portfolio
 
-## Getting Started
+A static portfolio with architecture case studies for production-style systems.
 
-First, run the development server:
+## Case studies
+
+- **MeawTube**: video platform with asynchronous AI pipelines. [Demo](https://youtube-clone-chi-fawn.vercel.app/) · [Code](https://github.com/ahmadmh404/youtube-clone)
+- **AI-Powered Job Board**: resume summarization and applicant ranking on background workflows. [Demo](https://ai-powered-job-board-ten.vercel.app/) · [Code](https://github.com/ahmadmh404/ai-powered-job-board)
+
+## How it is built
+
+- Next.js App Router with static export: no database and no runtime server.
+- All content lives in typed files under `src/data/` and is validated with Zod at build time, so a missing field or malformed link fails the build.
+- Tailwind CSS and shadcn/ui.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
+bun run dev
+bun run test
+bun run build
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

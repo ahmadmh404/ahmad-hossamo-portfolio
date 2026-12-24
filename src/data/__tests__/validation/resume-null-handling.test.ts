@@ -5,7 +5,7 @@ describe("Data Layer - Resume Present State (AC-4)", () => {
   it("resume asset has non-null lastUpdated and pageCount when PDF present", () => {
     expect(resumeAsset.lastUpdated).not.toBeNull();
     expect(resumeAsset.pageCount).not.toBeNull();
-    expect(resumeAsset.lastUpdated).toBe("2026-11-01");
+    expect(resumeAsset.lastUpdated).toBe("2026-12-24");
     expect(resumeAsset.pageCount).toBe(2);
   });
 

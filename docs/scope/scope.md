@@ -63,7 +63,7 @@ spec [0002](../specs/0001-portfolio-core/0002-overview-and-timeline.md) · part 
 
 ### 5. Case study pages · done
 
-Structured deep dives for MeawTube, AI-Powered Job Board, ClineWatch, and Multi-Tenant SaaS Boilerplate, highlighting architecture, async pipelines, caching/rate-limiting, and trade-offs.
+Structured deep dives for MeawTube and AI-Powered Job Board (ClineWatch and Multi-Tenant SaaS Boilerplate dropped 2026-12-24), highlighting architecture, async pipelines, caching/rate-limiting, and trade-offs.
 **Done when:** each case study shows system trade-offs, clean architecture diagrams or flow breakdowns, and links directly to live demos or source repositories.
 spec [0003](../specs/0001-portfolio-core/0003-case-study-pages.md) · part of [Portfolio Core umbrella](../specs/0001-portfolio-core/index.md)
 
