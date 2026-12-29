@@ -57,18 +57,32 @@ describe("ArtifactLink", () => {
     render(
       <ArtifactLink
         artifact={{ url: "https://example.com/repo", state: "available" }}
-        label="Open Repository"
+        label="Source repository"
         buttonAppearance
         className="bg-primary text-primary-foreground"
       />,
     );
 
-    const anchor = screen.getByRole("link", { name: "Open Repository" });
+    const anchor = screen.getByRole("link", { name: "Source repository" });
     expect(anchor).toHaveAttribute("href", "https://example.com/repo");
     expect(anchor).toHaveAttribute("target", "_blank");
     expect(anchor).toHaveAttribute("rel", "noopener noreferrer");
     expect(anchor).toHaveClass("h-9");
     expect(anchor).toHaveClass("bg-primary");
+  });
+
+  it("gives the button appearance a visible surface without caller classes", () => {
+    render(
+      <ArtifactLink
+        artifact={{ url: "https://example.com/repo", state: "available" }}
+        label="Source repository"
+        buttonAppearance
+      />,
+    );
+
+    const anchor = screen.getByRole("link", { name: "Source repository" });
+    expect(anchor.className).not.toBe("");
+    expect(anchor).toHaveClass("border");
   });
 
   it("keeps the default plain look for an available link without the button appearance", () => {
@@ -87,13 +101,15 @@ describe("ArtifactLink", () => {
     const { container } = render(
       <ArtifactLink
         artifact={{ url: null, state: "pending" }}
-        label="Open Live Demo"
+        label="Live demo"
         buttonAppearance
       />,
     );
 
     const badge = screen.getByText("Link pending");
     expect(badge).toHaveClass("h-9");
+    expect(badge).not.toHaveClass("bg-primary");
+    expect(badge).not.toHaveClass("text-primary-foreground");
     expect(container.querySelector("a")).toBeNull();
   });
 
@@ -111,4 +127,23 @@ describe("ArtifactLink", () => {
     expect(badge).not.toHaveAttribute("tabindex");
     expect(container.querySelector("a")).toBeNull();
   });
+
+  it.each(["pending", "private"] as const)(
+    "never renders a click handler, focus stop or button role on the %s badge",
+    (state) => {
+      const { container } = render(
+        <ArtifactLink artifact={{ url: null, state }} label="Live demo" />,
+      );
+
+      const badge = container.firstElementChild as HTMLElement;
+      expect(badge.tagName).toBe("SPAN");
+      expect(badge.getAttribute("role")).toBeNull();
+      expect(badge.getAttribute("tabindex")).toBeNull();
+      expect(badge.getAttribute("href")).toBeNull();
+      expect(badge.onclick).toBeNull();
+      expect(container.querySelector("button, a")).toBeNull();
+      badge.focus();
+      expect(document.activeElement).not.toBe(badge);
+    },
+  );
 });

@@ -74,7 +74,7 @@ Paired via `next/font/google` for zero layout shift (`CLS = 0`).
 ## 4. Non-Negotiable UX & Tactile Rules
 
 1. **Zero Unbacked Claims (Artifact-First Rule):** Every technical skill, project highlight, or architectural claim must link directly to a verifiable artifact (live demo URL, GitHub repo URL, or inspectable system diagram). If a URL is not yet supplied, render an explicit disabled badge (`Link Pending` / `Private Repo`)—never `#` or broken links.
-2. **Zero Runtime Backend Dependencies:** Every route compiles as static HTML (SSG) at build time from validated local TypeScript/MDX files. No database calls, no contact form mailers, and no AI chatbot widgets.
+2. **Zero Runtime Backend Dependencies:** Every route compiles as static HTML (SSG) at build time from validated local TypeScript data files. No database calls, no contact form mailers, and no AI chatbot widgets.
 3. **Contained Diagrams & Code Blocks:** On mobile viewports (`375px`), system architecture diagrams and code blocks must never cause horizontal page scroll. They must either reflow vertically or scroll inside an explicit `overflow-x-auto` container with a subtle border.
 4. **One-Click Frictionless Contact:** Copying `ahmadhossamo789@gmail.com` must execute in a single click with immediate visual confirmation (`Copied` state via Shadcn `Tooltip`/button state), paired alongside direct `mailto:`, GitHub, LinkedIn, and PDF resume links.
 

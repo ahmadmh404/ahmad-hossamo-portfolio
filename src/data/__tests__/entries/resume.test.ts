@@ -1,36 +1,56 @@
 import { describe, it, expect } from "vitest";
-import { rawResumeAsset } from "@/data/resume";
+import { rawResumeAssets } from "@/data/resume";
 
-describe("Raw Resume Asset - Traceability (AC-6)", () => {
-  it("fileName is ahmad-hossamo-resume.pdf", () => {
-    expect(rawResumeAsset.fileName).toBe("ahmad-hossamo-resume.pdf");
+describe("Raw Resume Assets - per positioning (spec 0003 AC-1, AC-3, AC-6)", () => {
+  it("has exactly the two positioning entries", () => {
+    expect(Object.keys(rawResumeAssets).sort()).toEqual(["ai", "full-stack"]);
   });
 
-  it("pdfUrl is local path /resume.pdf", () => {
-    expect(rawResumeAsset.pdfUrl).toBe("/resume.pdf");
+  describe("ai", () => {
+    const entry = rawResumeAssets.ai;
+
+    it("points at the Applied AI Engineer PDF", () => {
+      expect(entry.fileName).toBe("Applied_AI_Engineer_Resume.pdf");
+      expect(entry.pdfUrl).toBe("/Applied_AI_Engineer_Resume.pdf");
+    });
+
+    it("states the PDF facts: 2026-12-24, 2 pages", () => {
+      expect(entry.lastUpdated).toBe("2026-12-24");
+      expect(entry.pageCount).toBe(2);
+    });
+
+    it("carries the shared contact facts", () => {
+      expect(entry.email).toBe("ahmadhossamo789@gmail.com");
+      expect(entry.github.state).toBe("available");
+      expect(entry.github.url).toBe("https://github.com/ahmadmh404");
+      expect(entry.linkedin.state).toBe("available");
+      expect(entry.linkedin.url).toBe(
+        "https://www.linkedin.com/in/ahmad-mustafa-houssamo",
+      );
+    });
   });
 
-  it("lastUpdated is 2026-12-24 (PDF present)", () => {
-    expect(rawResumeAsset.lastUpdated).toBe("2026-12-24");
-  });
+  describe("full-stack", () => {
+    const entry = rawResumeAssets["full-stack"];
 
-  it("pageCount is 2 (PDF present)", () => {
-    expect(rawResumeAsset.pageCount).toBe(2);
-  });
+    it("points at the Full Stack Engineer PDF", () => {
+      expect(entry.fileName).toBe("Full_Stack_Engineer_Resume.pdf");
+      expect(entry.pdfUrl).toBe("/Full_Stack_Engineer_Resume.pdf");
+    });
 
-  it("email matches project-doc.md", () => {
-    expect(rawResumeAsset.email).toBe("ahmadhossamo789@gmail.com");
-  });
+    it("states the PDF facts: 2026-12-27, 2 pages", () => {
+      expect(entry.lastUpdated).toBe("2026-12-27");
+      expect(entry.pageCount).toBe(2);
+    });
 
-  it("github link is available", () => {
-    expect(rawResumeAsset.github.state).toBe("available");
-    expect(rawResumeAsset.github.url).toBe("https://github.com/ahmadmh404");
-  });
-
-  it("linkedin link is available", () => {
-    expect(rawResumeAsset.linkedin.state).toBe("available");
-    expect(rawResumeAsset.linkedin.url).toBe(
-      "https://www.linkedin.com/in/ahmad-mustafa-houssamo",
-    );
+    it("carries the shared contact facts", () => {
+      expect(entry.email).toBe("ahmadhossamo789@gmail.com");
+      expect(entry.github.state).toBe("available");
+      expect(entry.github.url).toBe("https://github.com/ahmadmh404");
+      expect(entry.linkedin.state).toBe("available");
+      expect(entry.linkedin.url).toBe(
+        "https://www.linkedin.com/in/ahmad-mustafa-houssamo",
+      );
+    });
   });
 });

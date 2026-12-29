@@ -9,7 +9,10 @@ import type {
   EducationEntry,
   CaseStudyDetail,
   CaseStudyRef,
-  ResumeAsset,
+  ResumePositioning,
+  ResumePositioningOption,
+  PortfolioView,
+  SkillGroup,
 } from "@/types";
 
 import { rawProfile, rawEducation, rawTimelineIntro } from "./profile";
@@ -18,27 +21,53 @@ import { rawExperienceEntries } from "./experience";
 
 import { rawCaseStudies } from "./case-studies";
 
-import { rawResumeAsset } from "./resume";
+import { rawResumeAssets } from "./resume";
+
+import { rawSkillGroups } from "./skills";
+
+import { rawProfileVariants } from "./profile-variants";
 
 import {
   engineerProfileHeroSchema,
   educationEntrySchema,
   experienceEntrySchema,
   caseStudyDetailSchema,
-  resumeAssetSchema,
   rawProfileSchema,
   rawEducationSchema,
   rawExperienceEntrySchema,
   rawCaseStudyEntrySchema,
-  rawResumeAssetSchema,
+  rawResumeAssetsSchema,
+  resumeAssetsSchema,
+  rawSkillGroupsSchema,
+  rawProfileVariantsSchema,
 } from "./schema";
+import type { ResumeAssets } from "./schema";
 
 /* ------------------------------------------------------------------ */
 /* Build time file existence check                                    */
 /* ------------------------------------------------------------------ */
 
-const resumePdfPath = join(process.cwd(), "public", "resume.pdf");
-export const resumeFileExists: boolean = existsSync(resumePdfPath);
+// One build time existence check per positioning entry (spec 0003 AC-2).
+// The checked path is derived from the entry's own pdfUrl so the served
+// address and the checked file can never drift apart.
+const resumePublicDir = join(process.cwd(), "public");
+
+function assertResumeFileExists(
+  positioning: ResumePositioning,
+  pdfUrl: string,
+): void {
+  if (!pdfUrl.startsWith("/")) {
+    throw new Error(
+      `Resume asset "${positioning}" pdfUrl must be a local path under public/: ${pdfUrl}`,
+    );
+  }
+  const filePath = join(resumePublicDir, pdfUrl.replace(/^\/+/, ""));
+  if (!existsSync(filePath)) {
+    throw new Error(
+      `Resume asset "${positioning}" points at a missing PDF: public${pdfUrl}`,
+    );
+  }
+}
 
 /* ------------------------------------------------------------------ */
 /* Validation helpers                                                  */
@@ -86,11 +115,53 @@ const validatedCaseStudies = rawCaseStudies.map((entry, index) =>
   ),
 );
 
-const validatedResumeAsset = validate(
-  rawResumeAssetSchema,
-  rawResumeAsset,
-  "resume asset",
+const validatedResumeAssets = validate(
+  rawResumeAssetsSchema,
+  rawResumeAssets,
+  "resume assets",
 );
+
+const validatedSkillGroups = validate(
+  rawSkillGroupsSchema,
+  rawSkillGroups,
+  "skill groups",
+);
+
+const validatedProfileVariants = validate(
+  rawProfileVariantsSchema,
+  rawProfileVariants,
+  "profile variants",
+);
+
+// A resume entry may carry null facts only while its PDF is absent (child
+// spec 0001 AC-7). With the file present, both lastUpdated and pageCount are
+// required, so a null fact next to an existing PDF fails the build here.
+function assertResumeFactsWhenFilePresent(
+  positioning: ResumePositioning,
+  entry: {
+    lastUpdated: string | null;
+    pageCount: number | null;
+    pdfUrl: string;
+  },
+): void {
+  const filePath = join(
+    process.cwd(),
+    "public",
+    entry.pdfUrl.replace(/^\/+/, ""),
+  );
+  if (!existsSync(filePath)) {
+    return;
+  }
+  const missing = [
+    entry.lastUpdated === null ? "lastUpdated" : null,
+    entry.pageCount === null ? "pageCount" : null,
+  ].filter((field): field is string => field !== null);
+  if (missing.length > 0) {
+    throw new Error(
+      `Resume asset "${positioning}" has PDF present but missing ${missing.join(" and ")}`,
+    );
+  }
+}
 
 /* ------------------------------------------------------------------ */
 /* Cross-entry checks                                                  */
@@ -223,11 +294,31 @@ export const caseStudies: CaseStudyDetail[] = validatedCaseStudies.map(
     ),
 );
 
-// Resume asset
-export const resumeAsset: ResumeAsset = validate(
-  resumeAssetSchema,
-  validatedResumeAsset,
-  "resume asset (final)",
+// Resume assets: one validated entry per positioning (spec 0003).
+// Profile, skills and resume all default to the full-stack positioning
+// (spec 0005): there is no second default.
+export const defaultProfilePositioning: ResumePositioning = "full-stack";
+
+// Display order and short labels for the variant switch. The ids are the map
+// keys of resumeAssets and the profile variant config, so the switch cannot
+// offer a variant without a resume or config entry (spec 0005 AC-6).
+export const profileVariantOptions: readonly ResumePositioningOption[] = [
+  { id: "full-stack", label: validatedProfileVariants["full-stack"].label },
+  { id: "ai", label: validatedProfileVariants.ai.label },
+];
+
+for (const positioning of Object.keys(
+  validatedResumeAssets,
+) as ResumePositioning[]) {
+  const entry = validatedResumeAssets[positioning];
+  assertResumeFactsWhenFilePresent(positioning, entry);
+  assertResumeFileExists(positioning, entry.pdfUrl);
+}
+
+export const resumeAssets: ResumeAssets = validate(
+  resumeAssetsSchema,
+  validatedResumeAssets,
+  "resume assets (final)",
 );
 
 /* ------------------------------------------------------------------ */
@@ -286,6 +377,27 @@ export function shortCoreStackLabels(stack: string[]): string[] {
 }
 
 /* ------------------------------------------------------------------ */
+/* Skills (spec 0004)                                                  */
+/* ------------------------------------------------------------------ */
+
+// Unique skill group ids
+const skillGroupIds = new Set<string>();
+for (const group of validatedSkillGroups) {
+  if (skillGroupIds.has(group.id)) {
+    throw new Error(`Duplicate skill group id: ${group.id}`);
+  }
+  skillGroupIds.add(group.id);
+}
+
+export const skillGroups: SkillGroup[] = validatedSkillGroups;
+
+export function skillsForPositioning(
+  positioning: ResumePositioning,
+): SkillGroup[] {
+  return skillGroups.filter((group) => group.variants.includes(positioning));
+}
+
+/* ------------------------------------------------------------------ */
 /* Project index cards (derived for home page)                         */
 /* ------------------------------------------------------------------ */
 
@@ -297,6 +409,145 @@ export const projectIndexCards: ProjectIndexCard[] = caseStudies.map((cs) => ({
   liveDemo: cs.liveDemo,
   repo: cs.repo,
 }));
+
+/* ------------------------------------------------------------------ */
+/* Portfolio variants (spec 0005)                                      */
+/* ------------------------------------------------------------------ */
+
+// Every order array in a variant config must be a full permutation of its
+// real list: no unknown ids, no repeats, nothing dropped. A variant can then
+// only reorder existing facts, never add a claim (spec 0005 AC-2, invariant 2).
+function assertPermutation(
+  variant: ResumePositioning,
+  field: string,
+  order: readonly string[],
+  realIds: readonly string[],
+): void {
+  const real = new Set(realIds);
+  const seen = new Set<string>();
+  for (const id of order) {
+    if (!real.has(id)) {
+      throw new Error(
+        `Profile variant "${variant}" ${field} references unknown id: ${id}`,
+      );
+    }
+    if (seen.has(id)) {
+      throw new Error(
+        `Profile variant "${variant}" ${field} repeats id: ${id}`,
+      );
+    }
+    seen.add(id);
+  }
+  for (const id of realIds) {
+    if (!seen.has(id)) {
+      throw new Error(
+        `Profile variant "${variant}" ${field} is missing id: ${id}`,
+      );
+    }
+  }
+}
+
+function assertOrder(
+  variant: ResumePositioning,
+  field: "projectSlugs" | "skillGroupIds" | "experienceIds",
+  order: readonly string[],
+): void {
+  if (field === "projectSlugs") {
+    assertPermutation(
+      variant,
+      field,
+      order,
+      caseStudies.map((cs) => cs.slug),
+    );
+  } else if (field === "skillGroupIds") {
+    // The skill group list includes the AI-only group, which the full-stack
+    // variant never shows; the permutation covers the full list so a variant
+    // still names every group exactly once and visibility stays the filter's job.
+    assertPermutation(
+      variant,
+      field,
+      order,
+      skillGroups.map((group) => group.id),
+    );
+  } else {
+    assertPermutation(
+      variant,
+      field,
+      order,
+      experienceEntries.map((entry) => entry.id),
+    );
+  }
+}
+
+const viewProjectCardBySlug = new Map(
+  projectIndexCards.map((card) => [card.slug, card] as const),
+);
+const viewExperienceById = new Map(
+  experienceEntries.map((entry) => [entry.id, entry] as const),
+);
+const viewSkillGroupById = new Map(
+  skillGroups.map((group) => [group.id, group] as const),
+);
+
+function pickOrdered<T>(
+  ids: readonly string[],
+  lookup: ReadonlyMap<string, T>,
+  field: string,
+): T[] {
+  const picked = ids
+    .map((id) => lookup.get(id))
+    .filter((value): value is T => value !== undefined);
+  if (picked.length !== ids.length) {
+    // The permutation check above makes this unreachable at module load; guard
+    // anyway so a caller with a hand edited config fails loudly, not silently.
+    throw new Error(
+      `Profile variant ${field}: an id has no matching validated entry`,
+    );
+  }
+  return picked;
+}
+
+export function getPortfolioView(variantId: ResumePositioning): PortfolioView {
+  const config = validatedProfileVariants[variantId];
+  return {
+    variant: variantId,
+    profile: {
+      ...profile,
+      headline: config.headline,
+      summaryProse: config.subline,
+    },
+    projects: pickOrdered(
+      config.projectSlugs,
+      viewProjectCardBySlug,
+      `${variantId}.projectSlugs`,
+    ),
+    experience: pickOrdered(
+      config.experienceIds,
+      viewExperienceById,
+      `${variantId}.experienceIds`,
+    ),
+    skillGroups: pickOrdered(
+      config.skillGroupIds,
+      viewSkillGroupById,
+      `${variantId}.skillGroupIds`,
+    ).filter((group) => group.variants.includes(variantId)),
+    resume: resumeAssets[variantId],
+  };
+}
+
+for (const variant of Object.keys(
+  validatedProfileVariants,
+) as ResumePositioning[]) {
+  const config = validatedProfileVariants[variant];
+  assertOrder(variant, "projectSlugs", config.projectSlugs);
+  assertOrder(variant, "skillGroupIds", config.skillGroupIds);
+  assertOrder(variant, "experienceIds", config.experienceIds);
+}
+
+export const profileVariants: Record<ResumePositioning, PortfolioView> = {
+  "full-stack": getPortfolioView("full-stack"),
+  ai: getPortfolioView("ai"),
+};
 
 /* ------------------------------------------------------------------ */
 /* Validation side effect runs on module load                          */

@@ -3,6 +3,8 @@ import { FileText, MapPin } from "lucide-react";
 
 import { ArtifactLink } from "@/components/shell/artifact-link";
 import { CopyEmailButton } from "@/components/shell/copy-email-button";
+import { HeaderVariantSwitch } from "@/components/shell/profile-variant-provider";
+import { ProfileViews } from "@/components/shell/profile-views";
 import type { PageLink } from "@/components/shell/mobile-header";
 import { Separator } from "@/components/ui/separator";
 import type { EngineerProfileHero as Profile } from "@/types";
@@ -12,6 +14,12 @@ export interface EngineerProfileHeroProps {
   pageLinks: PageLink[];
 }
 
+/**
+ * Side rail hero (spec 0005 AC-3). Name, location, contacts and the rail nav
+ * are variant-agnostic and render once; the headline, the switch and the
+ * summary follow the variant through ProfileViews. The switch itself renders
+ * once outside the wrappers so there is a single radiogroup per page.
+ */
 export function EngineerProfileHero({
   profile,
   pageLinks,
@@ -25,22 +33,31 @@ export function EngineerProfileHero({
         <h1 className="text-balance text-2xl font-semibold tracking-tight">
           {profile.fullName}
         </h1>
-        <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
-          {profile.headline}
-        </p>
+        <ProfileViews
+          render={(view) => (
+            <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
+              {view.profile.headline}
+            </p>
+          )}
+        />
         <span className="flex items-center gap-1 pt-1 font-mono text-xs text-muted-foreground">
           <MapPin className="size-4" aria-hidden="true" />
           {profile.location}
         </span>
       </div>
-      <p className="text-pretty text-sm leading-relaxed">
-        {profile.summaryProse}
-      </p>
+      <HeaderVariantSwitch className="w-fit" />
+      <ProfileViews
+        render={(view) => (
+          <p className="text-pretty text-sm leading-relaxed">
+            {view.profile.summaryProse}
+          </p>
+        )}
+      />
       <div className="flex flex-col gap-2">
         <Link
           href="/resume"
-          className="flex h-9 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:opacity-90"
-        >
+          data-profile-link
+          className="flex h-9 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:opacity-90">
           <FileText className="size-4" aria-hidden="true" />
           View Resume PDF
         </Link>
@@ -48,8 +65,7 @@ export function EngineerProfileHero({
         <div className="flex flex-wrap items-center gap-1.5 pt-1 font-mono text-xs">
           <a
             href={`mailto:${profile.email}`}
-            className="rounded-sm border border-border bg-background px-2 py-1 hover:bg-accent hover:text-accent-foreground"
-          >
+            className="rounded-sm border border-border bg-background px-2 py-1 hover:bg-accent hover:text-accent-foreground">
             Email
           </a>
           <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-sm border border-border bg-secondary px-2 py-1 text-secondary-foreground [&_[data-slot=badge]]:bg-transparent [&_[data-slot=badge]]:p-0">
@@ -77,8 +93,8 @@ export function EngineerProfileHero({
           <a
             key={link.href}
             href={link.href}
-            className="py-0.5 text-sm text-muted-foreground hover:text-foreground hover:underline"
-          >
+            data-profile-link={link.href.startsWith("/") ? "" : undefined}
+            className="py-0.5 text-sm text-muted-foreground hover:text-foreground hover:underline">
             {link.label}
           </a>
         ))}

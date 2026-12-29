@@ -26,6 +26,18 @@ const nodes: SystemFlowNode[] = [
     layer: "queue",
     detail: "Workflow generates the thumbnail and updates the record.",
   },
+  {
+    id: "ai-title-generation",
+    label: "Gemini generates structured video title",
+    layer: "ai",
+    detail: "Model output is parsed against a strict schema.",
+  },
+  {
+    id: "postgres-write",
+    label: "PostgreSQL stores ownership rows",
+    layer: "db",
+    detail: "Drizzle enforces ownership and constraints.",
+  },
 ];
 
 describe("FlowViewer", () => {
@@ -74,7 +86,10 @@ describe("FlowViewer", () => {
     expect(screen.getByText("Client")).toBeInTheDocument();
     expect(screen.getByText("API")).toBeInTheDocument();
     expect(screen.getByText("Queue")).toBeInTheDocument();
+    expect(screen.getByText("AI")).toBeInTheDocument();
+    expect(screen.getByText("Database")).toBeInTheDocument();
     expect(screen.queryByText("CLIENT")).toBeNull();
+    expect(screen.queryByText("AI Worker")).toBeNull();
   });
 
   it("marks the selected step pressed and moves that mark on click", async () => {
@@ -94,6 +109,28 @@ describe("FlowViewer", () => {
 
     expect(first).toHaveAttribute("aria-pressed", "false");
     expect(second).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("shows the AI and Database detail lines with plain layer names", async () => {
+    const user = userEvent.setup();
+    render(<FlowViewer nodes={nodes} />);
+
+    await user.click(
+      screen.getByRole("button", { name: /Gemini generates structured video title/ }),
+    );
+    expect(
+      screen.getByText(/LAYER: AI · Gemini generates structured video title/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Model output is parsed against a strict schema."),
+    ).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", { name: /PostgreSQL stores ownership rows/ }),
+    );
+    expect(
+      screen.getByText(/LAYER: Database · PostgreSQL stores ownership rows/),
+    ).toBeInTheDocument();
   });
 
   it("reports selection through the optional callback", async () => {

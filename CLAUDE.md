@@ -4,13 +4,13 @@ Why any of these rules exist is in `docs/project-doc.md`. Read it on demand when
 
 ## Stack
 
-Next.js (App Router, Static Site Generation), TypeScript, TailwindCSS, and shadcn/ui, deployed on Vercel, with all portfolio and case study data stored as local type-safe files (MDX or TypeScript modules) and zero database. Next.js and Tailwind APIs move fast—if unsure about a version-specific API, check the installed package files instead of guessing from memory.
+Next.js (App Router, Static Site Generation), TypeScript, TailwindCSS, and shadcn/ui, deployed on Vercel, with all portfolio and case study data stored as local type-safe TypeScript modules (validated by Zod; prose sections are typed data, not MDX) and zero database. Next.js and Tailwind APIs move fast—if unsure about a version-specific API, check the installed package files instead of guessing from memory.
 
 ## How we work
 
-- **Document layers:** `docs/project-doc.md` holds the product reasoning (read only what you need); phase specs define the current slice of behaviour and acceptance check; this file holds rules that are always true.
-- **Starting a phase:** Read this file and the active phase spec, build strictly what the spec asks for, run verification checks, and stop.
-- **Fresh context:** If starting in a clean session, check existing phase specs and recent git history first, then briefly state your understanding of current state before writing code.
+- **Document layers:** `docs/project-doc.md` holds the product reasoning (read only what you need); the scope files (`docs/scope/scope.md` for Slice 1, closed out with feature 6 done; `docs/scope/scope-upgrades.md` for Slice 2, the active scope: features 9 to 18; where the two conflict, scope-upgrades.md wins) are the source of truth for feature status and acceptance checks; phase specs define the slice of behaviour and acceptance check; this file holds rules that are always true.
+- **Starting a phase:** Read this file, the scope file, and the active phase spec, build strictly what the scope and spec ask for, run verification checks, and stop.
+- **Fresh context:** If starting in a clean session, check the scope status, existing specs, and recent git history first, then briefly state your understanding of current state before writing code.
 - **Verification split:** You run TypeScript typechecking, linting, and production build checks in the terminal before finishing. I run the visual and functional acceptance checks by hand in the browser.
 - **When things go wrong:** If a spec is ambiguous, ask before building. If an implementation misses the mark, reset cleanly rather than layering patches on top.
 

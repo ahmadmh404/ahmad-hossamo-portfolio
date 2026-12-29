@@ -209,6 +209,20 @@
   background-color: transparent !important;
 }
 
+/* Portfolio variant views (spec 0005 AC-1): both wrappers are in the static
+   HTML. The pre-paint script sets data-active-variant on <html> from the URL
+   flag. Default hides the ai wrapper, so with no attribute (JS off) the
+   full-stack view shows. */
+[data-profile-view="ai"] {
+  display: none;
+}
+[data-active-variant="ai"] [data-profile-view="ai"] {
+  display: block;
+}
+[data-active-variant="ai"] [data-profile-view="full-stack"] {
+  display: none;
+}
+
 .thin-scrollbar {
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--muted-foreground) 55%, transparent)

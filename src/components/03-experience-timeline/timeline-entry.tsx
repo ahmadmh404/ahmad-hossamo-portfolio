@@ -6,12 +6,14 @@ import type { ExperienceEntry } from "@/types";
 
 export interface TimelineEntryProps {
   experience: ExperienceEntry;
+  /** Scopes anchor ids for the non-default variant (spec 0005 AC-1). */
+  idPrefix?: string;
 }
 
-export function TimelineEntry({ experience }: TimelineEntryProps) {
+export function TimelineEntry({ experience, idPrefix = "" }: TimelineEntryProps) {
   return (
     <article
-      id={`role-${experience.id}`}
+      id={`${idPrefix}role-${experience.id}`}
       className="border-l border-border pl-6 flex flex-col gap-4 scroll-mt-20"
     >
       <div className="border border-border rounded-md bg-card p-6 text-card-foreground flex flex-col gap-4">
@@ -48,6 +50,7 @@ export function TimelineEntry({ experience }: TimelineEntryProps) {
               <Link
                 key={artifact.slug}
                 href={`/systems/${artifact.slug}`}
+                data-profile-link
                 className="px-2 py-0.5 rounded-sm bg-secondary text-secondary-foreground font-mono text-xs hover:bg-secondary/80"
               >
                 {artifact.title} →

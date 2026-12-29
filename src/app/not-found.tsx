@@ -66,6 +66,7 @@ export default function NotFoundPage() {
                   <Link
                     key={cs.slug}
                     href={`/systems/${cs.slug}`}
+                    data-profile-link
                     className="px-4 py-3 bg-card hover:bg-accent flex items-center justify-between gap-2 transition-colors"
                   >
                     <span className="text-sm font-medium">{cs.title}</span>
@@ -80,6 +81,7 @@ export default function NotFoundPage() {
             <footer className="pt-2 flex flex-wrap items-center justify-between gap-2">
               <Link
                 href="/#systems"
+                data-profile-link
                 className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90"
               >
                 Return to Systems Index

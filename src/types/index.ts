@@ -188,8 +188,51 @@ export interface ResumeAsset {
   pageCount: number | null;
 }
 
+// Positioning ids shared by the resume map (spec 0003) and the Slice 2
+// profile variants (feature 18). Mirrors resumePositioningSchema.
+export type ResumePositioning = "ai" | "full-stack";
+
+export interface ResumePositioningOption {
+  id: ResumePositioning;
+  label: string;
+}
+
+/** The switch option list shape; variants and resume share the same ids. */
+export type ProfileVariantOption = ResumePositioningOption;
+
+/**
+ * One positioning's view of the whole portfolio (spec 0005). Built once from
+ * the validated variant config; screens render it without branching on the
+ * variant id.
+ */
+export interface PortfolioView {
+  variant: ResumePositioning;
+  profile: EngineerProfileHero;
+  projects: ProjectIndexCard[];
+  experience: ExperienceEntry[];
+  skillGroups: SkillGroup[];
+  resume: ResumeAsset;
+}
+
 export interface ResumeViewerData {
   resume: ResumeAsset;
+}
+
+/* ------------------------------------------------------------------ */
+/* 06-skills                                                           */
+/* ------------------------------------------------------------------ */
+
+export interface SkillGroup {
+  id: string;
+  label: string;
+  /** Positioning ids this group is shown for (spec 0004). */
+  variants: ResumePositioning[];
+  items: string[];
+}
+
+export interface SkillsData {
+  groups: SkillGroup[];
+  positioning: ResumePositioning;
 }
 
 /* ------------------------------------------------------------------ */

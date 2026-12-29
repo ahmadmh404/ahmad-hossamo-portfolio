@@ -1,9 +1,10 @@
 # Ahmad Hossamo: Engineering Portfolio
 
-A static portfolio with architecture case studies for production-style systems.
+A static portfolio with architecture case studies for production-style systems. Full-Stack Software Engineer with AI integration where it helps.
 
 ## Case studies
 
+- **Hamsah** (In Progress): Arabic parenting mobile app with a layered Hono API, Clerk auth, and a server-verified Parent Gate. [Repo](https://github.com/ahmadmh404/hamsah-platform)
 - **MeawTube**: video platform with asynchronous AI pipelines. [Demo](https://youtube-clone-chi-fawn.vercel.app/) · [Code](https://github.com/ahmadmh404/youtube-clone)
 - **AI-Powered Job Board**: resume summarization and applicant ranking on background workflows. [Demo](https://ai-powered-job-board-ten.vercel.app/) · [Code](https://github.com/ahmadmh404/ai-powered-job-board)
 

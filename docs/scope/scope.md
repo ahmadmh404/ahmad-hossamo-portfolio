@@ -1,6 +1,6 @@
 # Scope: Ahmad Hossamo Portfolio
 
-A visitor lands on an engineering-focused portfolio, scans a concise summary of full-stack and applied AI production experience, and inspects deep-dive architectural case studies. Serves senior engineering leads and technical founders evaluating candidates for full-stack or AI-enabled product engineering roles.
+A visitor lands on an engineering-focused portfolio, scans a concise summary of full-stack software engineering experience with AI integration as an extra strength (see `docs/scope/scope-upgrades.md` feature 15), and inspects deep-dive architectural case studies. Serves senior engineering leads and technical founders evaluating candidates for full-stack or AI-enabled product engineering roles.
 
 **Build approach:** Tracer Bullet (vertical slices; each feature built end to end through every layer, working)
 **Workflow:** Alpha (after `/develop`, `/check verify` on the real app; project default level of rigor)
@@ -9,16 +9,16 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 
 ## At a glance
 
-| #   | Feature                               | Phase      | Status      |
-| --- | ------------------------------------- | ---------- | ----------- |
-| 1   | Stack & architecture                  | Foundation | existing    |
-| 2   | Design system & UI foundation         | Foundation | existing    |
-| 3   | Content data layer                    | Foundation | done        |
-| 4   | Overview & Experience Timeline        | Slice 1    | done        |
-| 5   | Case study pages                      | Slice 1    | done        |
-| 6   | Artifact Links & Inspectable Diagrams | Slice 1    | in-progress |
-| 7   | Frictionless Contact Actions          | Slice 1    | done        |
-| 8   | Downloadable/Viewable Resume          | Slice 1    | done        |
+| #   | Feature                               | Phase      | Status   |
+| --- | ------------------------------------- | ---------- | -------- |
+| 1   | Stack & architecture                  | Foundation | existing |
+| 2   | Design system & UI foundation         | Foundation | existing |
+| 3   | Content data layer                    | Foundation | done     |
+| 4   | Overview & Experience Timeline        | Slice 1    | done     |
+| 5   | Case study pages                      | Slice 1    | done     |
+| 6   | Artifact Links & Inspectable Diagrams | Slice 1    | done     |
+| 7   | Frictionless Contact Actions          | Slice 1    | done     |
+| 8   | Downloadable/Viewable Resume          | Slice 1    | done     |
 
 ## Foundations
 
@@ -48,7 +48,7 @@ spec [0001](../specs/0001-portfolio-core/0001-content-data-layer.md) · part of 
 
 ### 4. Overview & Experience Timeline · done
 
-Concise summary of production work (Freelance Full-Stack & AI Engineer, Co-Founder & Lead Product Engineer at HIGHFIVE, ICDL Course Instructor) and education (B.Eng. in ICT, University of Tartus).
+Concise summary of production work (Full-Stack Developer, Co-Founder & Technical Team Member at HIGHFIVE, ICDL Course Instructor) and education (Bachelor's Degree in ICT Engineering, University of Tartus).
 **Done when:** a scannable timeline renders with role, employer, dates, and focus areas, all grounded in real experience.
 spec [0002](../specs/0001-portfolio-core/0002-overview-and-timeline.md) · part of [Portfolio Core umbrella](../specs/0001-portfolio-core/index.md)
 
@@ -63,7 +63,7 @@ spec [0002](../specs/0001-portfolio-core/0002-overview-and-timeline.md) · part 
 
 ### 5. Case study pages · done
 
-Structured deep dives for MeawTube and AI-Powered Job Board (ClineWatch and Multi-Tenant SaaS Boilerplate dropped 2026-12-24), highlighting architecture, async pipelines, caching/rate-limiting, and trade-offs.
+Structured deep dives for MeawTube and AI-Powered Job Board (ClineWatch and Multi-Tenant SaaS Boilerplate dropped 2026-12-24; Hamsah joins in Slice 2 feature 16), highlighting architecture, async pipelines, caching/rate-limiting, and trade-offs.
 **Done when:** each case study shows system trade-offs, clean architecture diagrams or flow breakdowns, and links directly to live demos or source repositories.
 spec [0003](../specs/0001-portfolio-core/0003-case-study-pages.md) · part of [Portfolio Core umbrella](../specs/0001-portfolio-core/index.md)
 
@@ -79,19 +79,19 @@ spec [0003](../specs/0001-portfolio-core/0003-case-study-pages.md) · part of [P
 - [x] Review it (fresh model): /check review case study pages
 - [x] Document it: /document case study pages
 
-### 6. Artifact Links & Inspectable Diagrams · in-progress
+### 6. Artifact Links & Inspectable Diagrams · done
 
 Direct links to live deployments and GitHub repositories paired with clean system flow diagrams for each case study, with missing links visibly disabled as "Link pending" rather than fake URLs.
 **Done when:** every demo, repo, social, and resume link opens a valid destination or shows an explicit non-broken "Link pending" state; diagrams wrap or scroll cleanly on mobile.
 spec [0004](../specs/0001-portfolio-core/0004-artifact-links-and-diagrams.md) · part of [Portfolio Core umbrella](../specs/0001-portfolio-core/index.md)
 
 - [x] Design it (spec): /architect artifact links & diagrams
-- [ ] Build it: /develop artifact links & diagrams
+- [x] Build it: /develop artifact links & diagrams
   - [x] Artifact link component with available, pending, and private states (AC-1, AC-2)
   - [x] Flow viewer with step buttons and detail panel (AC-3, AC-4)
   - [x] Mobile containment for viewer and code blocks (AC-5)
-  - [ ] Screenshot comparison of badge and selected step states (AC-6)
-- [ ] Verify it: /check verify artifact links & diagrams
+  - [x] Screenshot comparison of badge and selected step states (AC-6)
+- [x] Verify it: /check verify artifact links & diagrams
 
 ### 7. Frictionless Contact Actions · done
 
@@ -121,6 +121,10 @@ spec [0006](../specs/0001-portfolio-core/0006-resume-page.md) · part of [Portfo
   - [x] Internal resume links plus both state checks and screenshot comparison (AC-3, AC-5)
 - [x] Verify it: /check verify downloadable resume
 
+## Slice 2: Portfolio Upgrades
+
+Slice 1 is closed above. Slice 2 lives in [`docs/scope/scope-upgrades.md`](scope-upgrades.md) (features 9 to 17) and is the active scope; start with feature 9 (P0, production fix and live verification).
+
 ## Deferred
 
 Out of scope for the current build pass, kept so the plan stays honest.
@@ -147,7 +151,7 @@ Out of scope for the current build pass, kept so the plan stays honest.
 
 ## References
 
-**Sources** (verifiable): your `docs/project-doc.md` and `CLAUDE.md` drive the proof-backed rule, the static-first stack, and the out-of-scope list; `docs/specs/phase-01.md` records the completed foundation.
+**Sources** (verifiable): your `docs/project-doc.md` and `CLAUDE.md` drive the proof-backed rule, the static-first stack, and the out-of-scope list; `docs/specs/phase-01.md` records the completed foundation; `docs/scope/scope-upgrades.md` is the Slice 2 scope.
 
 **Practices & standards** (named): foundations before features, vertical slices ship real value early, data model is the costliest thing to redo, every technical claim links to an inspectable artifact.
 

@@ -10,8 +10,8 @@ describe("Raw Profile Entries - Traceability (AC-6)", () => {
     expect(rawProfile.email).toBe("ahmadhossamo789@gmail.com");
   });
 
-  it("headline reflects the current engineering focus", () => {
-    expect(rawProfile.headline).toBe("AI-Enabled Software Engineer · Full-Stack & AI Integrations");
+  it("headline is the full-stack positioning from the new CV (spec 0004)", () => {
+    expect(rawProfile.headline).toBe("Full-Stack Software Engineer");
   });
 
   it("location is Tartus, Syria (supplied fact)", () => {
@@ -22,15 +22,15 @@ describe("Raw Profile Entries - Traceability (AC-6)", () => {
     expect(rawProfile.handle).toBe("ahmad.hossamo");
   });
 
-  it("summaryProse matches the amended spec wording", () => {
+  it("summaryProse is the full-stack CV summary (spec 0004)", () => {
     expect(rawProfile.summaryProse).toBe(
-      "Building asynchronous LLM pipelines, durable background queues, and type-safe backend systems.",
+      "Full-Stack Software Engineer and ICT Engineering graduate (2025) who takes features from requirements through architecture, API design, data modeling, and UI. Builds web and mobile applications with React, Next.js, React Native, TypeScript, Node.js, and PostgreSQL, including authentication and role-based access, background workflows, webhook-based integrations, and AI-assisted features built on third-party model APIs.",
     );
   });
 
-  it("timeline intro matches the screen design sentence", () => {
+  it("timeline intro follows the full-stack positioning (spec 0004)", () => {
     expect(rawTimelineIntro).toBe(
-      "Production engineering timeline across applied AI pipelines, multi-tenant SaaS architecture, and technical instruction, linked directly to shipped systems.",
+      "Full-stack engineering timeline across web and mobile applications, API and data modeling, background workflows, and technical instruction, linked directly to shipped systems.",
     );
   });
 

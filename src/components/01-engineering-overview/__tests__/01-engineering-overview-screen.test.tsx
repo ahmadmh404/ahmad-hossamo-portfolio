@@ -29,6 +29,10 @@ function findProjectCardScope(project: ProjectIndexCard) {
   return within(card);
 }
 
+// Both variant views render in the DOM (spec 0005); scope assertions to the
+// default full-stack view so the hidden ai copy does not match.
+// Keep the file import surface stable for the selector tests.
+
 describe("EngineeringOverviewScreen", () => {
   it("shows the selected systems count from real data", () => {
     render(<EngineeringOverviewScreen data={data} />);
@@ -45,24 +49,46 @@ describe("EngineeringOverviewScreen", () => {
     render(<EngineeringOverviewScreen data={data} />);
 
     const links = screen.getAllByRole("link", { name: /Inspect Architecture/ });
-    expect(links.map((link) => link.getAttribute("href"))).toEqual([
+    // The default (full-stack) view comes first in the DOM.
+    expect(links.slice(0, 2).map((link) => link.getAttribute("href"))).toEqual([
       "/systems/meawtube",
       "/systems/ai-powered-job-board",
     ]);
   });
 
-  it("shows compact experience headings with role only", () => {
+  it("links to /experience and /skills from the home page", () => {
     render(<EngineeringOverviewScreen data={data} />);
 
+    const experienceLinks = screen
+      .getAllByRole("link", { name: /Experience Timeline|Full Experience Timeline/ })
+      .filter((el) => el.getAttribute("href") === "/experience");
+    expect(experienceLinks.length).toBeGreaterThan(0);
+    expect(
+      screen
+        .getAllByRole("link", { name: /Technical Skills/ })
+        .some((el) => el.getAttribute("href") === "/skills"),
+    ).toBe(true);
+  });
+
+  it("shows compact experience headings with role only", () => {
+    const { container } = render(<EngineeringOverviewScreen data={data} />);
+
+    const experienceSection = container.querySelector("#experience");
+    if (!experienceSection) throw new Error("experience section not found");
+    const view = experienceSection.querySelector(
+      '[data-profile-view="full-stack"]',
+    );
+    if (!view) throw new Error("default experience view not found");
+    const scope = within(view as HTMLElement);
     for (const entry of experienceEntries) {
       expect(
-        screen.getByRole("heading", { name: entry.role }),
+        scope.getByRole("heading", { name: entry.role }),
       ).toBeInTheDocument();
     }
 
-    expect(screen.getByText("2024 – Present")).toBeInTheDocument();
-    expect(screen.getByText("2025 – 2026")).toBeInTheDocument();
-    expect(screen.getByText("Jun – Sep 2026")).toBeInTheDocument();
+    expect(scope.getByText("2024 – Present")).toBeInTheDocument();
+    expect(scope.getByText("2025 – 2026")).toBeInTheDocument();
+    expect(scope.getByText("Jun – Sep 2026")).toBeInTheDocument();
   });
 
   it("does not show experience highlight strings on home", () => {

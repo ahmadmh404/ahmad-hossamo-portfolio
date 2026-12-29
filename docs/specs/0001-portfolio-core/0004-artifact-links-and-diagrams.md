@@ -17,12 +17,12 @@ Every claim on the site ends in one of two honest states: a real link a reviewer
 
 **Acceptance criteria**:
 
-1. **AC-1**: One artifact link component renders all demo, repo, and social links site wide. Available links render a real anchor opening in a new tab with safe relationship attributes. Pending links render a disabled badge reading Link pending. Private links render a disabled badge reading Repo private. The component never renders a placeholder address or an empty href. The resume navigation entry is not handled by this component. It is an ordinary internal link to the resume page, supplied by the screen design that shows it.
-2. **AC-2**: Link labels are fixed and honest: Live demo, Source repository, GitHub, and LinkedIn. The component accepts the label as a prop so callers stay explicit. No Resume label exists here, because that navigation entry points at an internal page.
+1. **AC-1**: One artifact link component renders all demo, repo, and social links site wide. Available links render a real anchor opening in a new tab with safe relationship attributes. Pending links render a disabled badge reading Link pending. Private links render a disabled badge reading Repo private. The component never renders a placeholder address or an empty href. The resume navigation entry is not handled by this component. It is an ordinary internal link to the resume page, supplied by the screen design that shows it. (2026-12-28: the component is also used on the experience page for tool and repo chips; this keeps the one-component rule. Callers may pass `buttonAppearance` for rail and chip styling, with the state still owned here.)
+2. **AC-2**: Link labels are fixed and honest: Live demo, Source repository, GitHub, and LinkedIn. The component accepts the label as a prop so callers stay explicit. No Resume label exists here, because that navigation entry points at an internal page. (2026-12-28: the label prop is a closed union of those four strings, so a caller cannot pass a new label. The case study rail and home cards now pass `Live demo` and `Source repository`; they previously passed `Open Live Demo` and `Open Repository`, which AC-2 did not allow.)
 3. **AC-3**: The flow viewer renders each flow step as a real button showing its layer and label. Activating a step shows that step detail text (its data contract and failure handling note) in a panel beside or below the steps. The first step is selected by default.
-4. **AC-4**: Layer names shown to readers are plain words: Client, API, Queue, AI, Database. The stored layer values stay client, api, queue, ai, db.
+4. **AC-4**: Layer names shown to readers are plain words: Client, API, Queue, AI, Database. The stored layer values stay client, api, queue, ai, db. (2026-12-28: `ai` mapped to "AI Worker" in code; fixed to "AI" and covered by tests.)
 5. **AC-5**: At 375px wide, the flow viewer and every code block scroll inside their own containers and wrap text inside panels. The page itself shows zero sideways scroll.
-6. **AC-6**: Both components match their screen images under screenshot comparison, including one selected flow step state. Disabled badges are not focusable and do not act as buttons.
+6. **AC-6**: Both components match their screen images under screenshot comparison, including one selected flow step state. Disabled badges are not focusable and do not act as buttons. (2026-12-28: checked live in a headless browser at 1280px and 375px on the built export: flow steps are buttons with the first pressed by default, click and Enter both switch the detail panel, the step row scrolls inside its own box (765px content in 293px at 375px), the code block scrolls inside its own box (991px content in 291px), and the page has 0px sideways scroll. No pending or private badge exists in the current data, so the badge states were verified by unit test instead, including that the badge is a span with no role, no tabindex, no handler, and cannot take focus.)
 
 ## Decision
 
@@ -76,6 +76,7 @@ Inline rationale: links are the credibility surface of this site, so one compone
 2. Build the flow viewer with step buttons, layer name mapping, default selection, and the detail panel, satisfies **AC-3**, **AC-4**.
 3. Add mobile containment (scrollable containers, wrapping panel text) to the viewer and to code blocks from child spec 0003, satisfies **AC-5**.
 4. Run screenshot comparison for badge states and one selected step state at desktop width and 375px, satisfies **AC-6**.
+5. (2026-12-28) Give `ArtifactLink` a default outline surface for `buttonAppearance` so a rail repo button with no caller class still looks like a button; pass the fixed labels from the rail and cards; map the `ai` layer to "AI"; add tests for the non-focusable badge and the AI and Database layer labels, satisfies **AC-1**, **AC-2**, **AC-4**, **AC-6**.
 
 ## Consequences
 

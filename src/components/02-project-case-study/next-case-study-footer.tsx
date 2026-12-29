@@ -20,6 +20,7 @@ export function NextCaseStudyFooter({ caseStudy }: NextCaseStudyFooterProps) {
       <Separator />
       <Link
         href={href}
+        data-profile-link
         className="group flex items-center gap-4 rounded-md border border-border bg-card p-6 text-card-foreground transition-colors hover:bg-secondary"
       >
         <div className="flex min-w-0 flex-1 flex-col gap-1">

@@ -21,10 +21,21 @@ const data: ExperienceTimelineData = {
 };
 
 describe("ExperienceTimelineScreen", () => {
-  it("renders the timeline intro from the data layer", () => {
-    render(<ExperienceTimelineScreen data={data} />);
+  it("renders the variant subline as the intro", () => {
+    const { container } = render(<ExperienceTimelineScreen data={data} />);
 
-    expect(screen.getByText(timelineIntro)).toBeInTheDocument();
+    const views = Array.from(
+      container.querySelectorAll('main [data-profile-view="full-stack"]'),
+    );
+    const view =
+      views.find((el) => el.querySelector("article")) ?? views[0];
+    expect(view).toBeDefined();
+    expect(
+      within(view as HTMLElement).queryByText(profile.summaryProse),
+    ).toBeNull();
+    // The intro paragraph is the variant subline, rendered inside the header.
+    const header = container.querySelector("main header");
+    expect(header?.textContent).toContain(profile.headline);
     expect(
       screen.getByRole("heading", { name: "Technical Experience & History" }),
     ).toBeInTheDocument();
@@ -58,11 +69,17 @@ describe("ExperienceTimelineScreen", () => {
   });
 
   it("formats periods in the shared years only style", () => {
-    render(<ExperienceTimelineScreen data={data} />);
+    const { container } = render(<ExperienceTimelineScreen data={data} />);
 
-    expect(screen.getByText("2024 – Present")).toBeInTheDocument();
-    expect(screen.getByText("2025 – 2026")).toBeInTheDocument();
-    expect(screen.getByText("Jun – Sep 2026")).toBeInTheDocument();
+    const views = Array.from(
+      container.querySelectorAll('main [data-profile-view="full-stack"]'),
+    );
+    const view =
+      views.find((el) => el.querySelector("article")) ?? views[0];
+    const scope = within(view as HTMLElement);
+    expect(scope.getByText("2024 – Present")).toBeInTheDocument();
+    expect(scope.getByText("2025 – 2026")).toBeInTheDocument();
+    expect(scope.getByText("Jun – Sep 2026")).toBeInTheDocument();
   });
 
   it("links verified artifact chips to the matching case study page", () => {
@@ -88,10 +105,11 @@ describe("ExperienceTimelineScreen", () => {
     };
     render(<ExperienceTimelineScreen data={dataWithChip} />);
 
-    const chip = screen.getByRole("link", {
+    // The default (full-stack) view comes first in the DOM.
+    const chip = screen.getAllByRole("link", {
       name: new RegExp(chipSource.title),
-    });
-    expect(chip.getAttribute("href")).toBe(`/systems/${chipSource.slug}`);
+    })[0];
+    expect(chip?.getAttribute("href")).toBe(`/systems/${chipSource.slug}`);
   });
 
   it("shows verified chips from the data layer slugs under the freelance entry", () => {
