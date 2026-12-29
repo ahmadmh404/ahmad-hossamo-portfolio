@@ -4,7 +4,7 @@ import {
   education,
   experienceEntries,
   caseStudies,
-  resumeAsset,
+  resumeAssets,
 } from "@/data";
 
 describe("Data Layer - Happy Path (AC-1, AC-3)", () => {
@@ -20,8 +20,8 @@ describe("Data Layer - Happy Path (AC-1, AC-3)", () => {
 
   it("exports validated education", () => {
     expect(education).toBeDefined();
-    expect(education.degree).toBe("Bachelor in ICTE (IT)");
-    expect(education.institution).toBe("Tartus University");
+    expect(education.degree).toBe("Bachelor's Degree in ICT Engineering");
+    expect(education.institution).toBe("University of Tartus");
     expect(education.graduationYear).toBe("2025");
   });
 
@@ -38,11 +38,19 @@ describe("Data Layer - Happy Path (AC-1, AC-3)", () => {
     expect(caseStudies[1]!.slug).toBe("ai-powered-job-board");
   });
 
-  it("exports validated resume asset (PDF present state)", () => {
-    expect(resumeAsset).toBeDefined();
-    expect(resumeAsset.fileName).toBe("ahmad-hossamo-resume.pdf");
-    expect(resumeAsset.pdfUrl).toBe("/resume.pdf");
-    expect(resumeAsset.lastUpdated).toBe("2026-12-24");
-    expect(resumeAsset.pageCount).toBe(2);
+  it("exports validated resume assets, one per positioning", () => {
+    expect(Object.keys(resumeAssets).sort()).toEqual(["ai", "full-stack"]);
+    expect(resumeAssets.ai.fileName).toBe("Applied_AI_Engineer_Resume.pdf");
+    expect(resumeAssets.ai.pdfUrl).toBe("/Applied_AI_Engineer_Resume.pdf");
+    expect(resumeAssets.ai.lastUpdated).toBe("2026-12-24");
+    expect(resumeAssets.ai.pageCount).toBe(2);
+    expect(resumeAssets["full-stack"].fileName).toBe(
+      "Full_Stack_Engineer_Resume.pdf",
+    );
+    expect(resumeAssets["full-stack"].pdfUrl).toBe(
+      "/Full_Stack_Engineer_Resume.pdf",
+    );
+    expect(resumeAssets["full-stack"].lastUpdated).toBe("2026-12-27");
+    expect(resumeAssets["full-stack"].pageCount).toBe(2);
   });
 });

@@ -147,6 +147,14 @@ Refinements on `caseStudyDetailSchema`:
 3. Section ids must be unique within a case study.
 4. Flow step ids must be unique within a case study.
 
+### Slice 2 additions (planned, see `docs/scope/scope-upgrades.md`)
+
+None of these exist in `src/data/schema.ts` yet. They are noted here so the contract stays the single place that lists every schema the data layer will enforce.
+
+- **`status` and `design` on `caseStudyDetailSchema` (features 16 and 11):** `status` is approved (do first in feature 16), to show an "In Progress" badge (Hamsah). `design` is optional; each decision entry needs a user problem, a screen image with alt text, the decision, and the trade-off (before and after where it exists), plus a label when the design is a concept rather than the shipped product. Absent `design` means the case study renders no design section.
+- **`profileVariantSchema` (feature 18):** one entry per positioning view: id (used as the `?profile=` flag value), label, headline and subline, title and description for metadata, ordered case study slugs, skill group ids, and experience ids. Only references existing entries; unknown ids fail the build. The headline and subline are the only free text; they must match a title and subline backed in the CV. Default variant applies when the flag is missing or unknown.
+- **`writingPostSchema` (feature 12):** title, one-line takeaway, date, platform, URL, optional related case study slug. Invalid entry fails the build. The related slug must resolve to an existing case study, same cross entry check as `verifiedArtifacts`. The newest spec (`docs/scope/scope-upgrades.md` feature 14) adds three posts per case study linked both ways, which a post needs to reference the case study it belongs to.
+
 ### `resumeAssetSchema`
 
 ```ts

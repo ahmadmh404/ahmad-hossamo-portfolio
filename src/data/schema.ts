@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import type { ResumePositioning } from "@/types";
+
 /* ------------------------------------------------------------------ */
 /* Shared                                                              */
 /* ------------------------------------------------------------------ */
@@ -209,6 +211,14 @@ export type CaseStudyDetail = z.infer<typeof caseStudyDetailSchema>;
 /* Resume                                                              */
 /* ------------------------------------------------------------------ */
 
+// Positioning ids shared with the Slice 2 profile variants (feature 18).
+// The shape is declared in src/types/index.ts so the schema and the view
+// contracts cannot drift apart.
+export const resumePositioningSchema: z.ZodType<ResumePositioning> = z.enum([
+  "ai",
+  "full-stack",
+]);
+
 export const resumeAssetSchema = z
   .object({
     fileName: nonEmptyString,
@@ -234,6 +244,14 @@ export const resumeAssetSchema = z
   });
 
 export type ResumeAsset = z.infer<typeof resumeAssetSchema>;
+
+// Exactly one resume entry per positioning: a missing key fails the parse.
+export const resumeAssetsSchema = z.object({
+  ai: resumeAssetSchema,
+  "full-stack": resumeAssetSchema,
+});
+
+export type ResumeAssets = z.infer<typeof resumeAssetsSchema>;
 
 /* ------------------------------------------------------------------ */
 /* Raw entry schemas (stored shapes with slug references)              */
@@ -325,3 +343,67 @@ export const rawResumeAssetSchema = z
   });
 
 export type RawResumeAsset = z.infer<typeof rawResumeAssetSchema>;
+
+// Exactly one resume entry per positioning: a missing key fails the parse.
+export const rawResumeAssetsSchema = z.object({
+  ai: rawResumeAssetSchema,
+  "full-stack": rawResumeAssetSchema,
+});
+
+export type RawResumeAssets = z.infer<typeof rawResumeAssetsSchema>;
+
+/* ------------------------------------------------------------------ */
+/* Skills (spec 0004)                                                  */
+/* ------------------------------------------------------------------ */
+
+const skillVariantsSchema: z.ZodType<ResumePositioning[]> = z
+  .array(resumePositioningSchema)
+  .min(1, "at least one positioning variant required");
+
+export const skillGroupSchema = z.object({
+  id: nonEmptyString,
+  label: nonEmptyString,
+  variants: skillVariantsSchema,
+  items: z.array(nonEmptyString).min(1, "at least one skill required"),
+});
+
+export type SkillGroup = z.infer<typeof skillGroupSchema>;
+
+export const rawSkillGroupsSchema = z.array(skillGroupSchema).min(1);
+
+export type RawSkillGroups = z.infer<typeof rawSkillGroupsSchema>;
+
+/* ------------------------------------------------------------------ */
+/* Portfolio variants (spec 0005)                                      */
+/* ------------------------------------------------------------------ */
+
+const permutationSchema = z
+  .array(nonEmptyString)
+  .min(1, "at least one id required");
+
+const sublineWordsSchema: z.ZodType<string> = z
+  .string()
+  .min(1, "must not be empty")
+  .refine((value) => value.trim().split(/\s+/).length <= 20, {
+    message: "subline must be 20 words or fewer",
+  });
+
+export const profileVariantSchema = z.object({
+  label: nonEmptyString,
+  headline: nonEmptyString,
+  subline: sublineWordsSchema,
+  projectSlugs: permutationSchema,
+  skillGroupIds: permutationSchema,
+  experienceIds: permutationSchema,
+});
+
+export type RawProfileVariant = z.infer<typeof profileVariantSchema>;
+
+// One entry per positioning id: a missing key fails the parse, mirroring the
+// resume map so both configs use the same vocabulary.
+export const rawProfileVariantsSchema = z.object({
+  ai: profileVariantSchema,
+  "full-stack": profileVariantSchema,
+});
+
+export type RawProfileVariants = z.infer<typeof rawProfileVariantsSchema>;

@@ -18,7 +18,7 @@ export function CaseStudyDetail({ caseStudy }: CaseStudyDetailProps) {
           aria-label="Breadcrumb"
           className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground"
         >
-          <Link href="/#systems" className="hover:text-foreground">
+          <Link href="/#systems" data-profile-link className="hover:text-foreground">
             Systems Index
           </Link>
           <span aria-hidden="true">/</span>

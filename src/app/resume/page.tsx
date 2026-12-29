@@ -1,15 +1,26 @@
 import type { Metadata } from "next";
 
 import { ResumeViewerScreen } from "@/components/04-resume-viewer/resume-viewer-screen";
-import { resumeAsset, resumeFileExists } from "@/data";
+import {
+  defaultProfilePositioning,
+  profile,
+  profileVariantOptions,
+  resumeAssets,
+} from "@/data";
+
+const defaultResume = resumeAssets[defaultProfilePositioning];
 
 export const metadata: Metadata = {
   title: "Resume | Ahmad Hossamo",
-  description: "Downloadable resume of Ahmad Hossamo.",
+  description: `${profile.fullName}: ${profile.headline}. Download or view the PDF resume (${defaultResume.fileName}, updated ${defaultResume.lastUpdated}).`,
 };
 
 export default function ResumePage() {
   return (
-    <ResumeViewerScreen resume={resumeAsset} fileExists={resumeFileExists} />
+    <ResumeViewerScreen
+      resumes={resumeAssets}
+      positioningOptions={profileVariantOptions}
+      defaultPositioning={defaultProfilePositioning}
+    />
   );
 }

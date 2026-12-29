@@ -1,10 +1,10 @@
 import { describe, it, expect } from "vitest";
-import { resumeAssetSchema } from "@/data/schema";
+import { resumeAssetSchema, resumeAssetsSchema } from "@/data/schema";
 
 describe("ResumeAsset Schema (AC-4, AC-7)", () => {
   const validResume = {
-    fileName: "resume.pdf",
-    pdfUrl: "/resume.pdf",
+    fileName: "Applied_AI_Engineer_Resume.pdf",
+    pdfUrl: "/Applied_AI_Engineer_Resume.pdf",
     lastUpdated: "2026-12-01",
     email: "test@example.com",
     github: { url: "https://github.com/user", state: "available" as const },
@@ -83,7 +83,7 @@ describe("ResumeAsset Schema (AC-4, AC-7)", () => {
   it("accepts pdfUrl starting with /", () => {
     const result = resumeAssetSchema.safeParse({
       ...validResume,
-      pdfUrl: "/resume.pdf",
+      pdfUrl: "/Applied_AI_Engineer_Resume.pdf",
     });
     expect(result.success).toBe(true);
   });
@@ -94,5 +94,55 @@ describe("ResumeAsset Schema (AC-4, AC-7)", () => {
       pdfUrl: "https://example.com/resume.pdf",
     });
     expect(result.success).toBe(true);
+  });
+
+  describe("resumeAssetsSchema (spec 0003 AC-1: one entry per positioning)", () => {
+    const fullStack = {
+      ...validResume,
+      fileName: "Full_Stack_Engineer_Resume.pdf",
+      pdfUrl: "/Full_Stack_Engineer_Resume.pdf",
+    };
+
+    it("accepts a map with both ai and full-stack entries", () => {
+      const result = resumeAssetsSchema.safeParse({
+        ai: validResume,
+        "full-stack": fullStack,
+      });
+      expect(result.success).toBe(true);
+    });
+
+    it("rejects a map missing the full-stack entry", () => {
+      const result = resumeAssetsSchema.safeParse({ ai: validResume });
+      expect(result.success).toBe(false);
+      if (!result.success) {
+        expect(result.error.issues.some((i) => i.path[0] === "full-stack")).toBe(
+          true,
+        );
+      }
+    });
+
+    it("rejects a map missing the ai entry", () => {
+      const result = resumeAssetsSchema.safeParse({ "full-stack": fullStack });
+      expect(result.success).toBe(false);
+      if (!result.success) {
+        expect(result.error.issues.some((i) => i.path[0] === "ai")).toBe(true);
+      }
+    });
+
+    it("lets a positioned entry carry both null facts so AC-7 still applies per entry", () => {
+      const result = resumeAssetsSchema.safeParse({
+        ai: { ...validResume, lastUpdated: null, pageCount: null },
+        "full-stack": fullStack,
+      });
+      expect(result.success).toBe(true);
+    });
+
+    it("rejects a positioned entry with only one null fact", () => {
+      const result = resumeAssetsSchema.safeParse({
+        ai: { ...validResume, pageCount: null },
+        "full-stack": fullStack,
+      });
+      expect(result.success).toBe(false);
+    });
   });
 });

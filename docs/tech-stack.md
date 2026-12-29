@@ -8,10 +8,11 @@ This document locks the approved technologies and dependency boundaries. Do not 
 - **Language:** TypeScript (`strict: true`, `noUncheckedIndexedAccess: true`). Zero `any` types or `@ts-ignore` directives.
 - **Runtime Requirement:** Node.js (build-time only). Production deployment requires **zero runtime server state, zero database connections, and zero environment variables** to render any route.
   **Package Manager**: bun
+  **Deployment target:** Vercel, production branch `main` (recorded in the Slice 2 deployment feature; see `docs/scope/scope-upgrades.md`)
 
 ## Content & Schema Validation
 
-- **Case Study Authoring:** MDX (`@next/mdx` or `next-mdx-remote/rsc` compiled strictly at build time) paired with structured TypeScript frontmatter/metadata.
+- **Case Study Authoring:** Local TypeScript modules (`src/data/*.ts`) typed by the Zod schemas below; prose sections are typed data, not MDX. The MDX packages installed in phase 1 (`next-mdx-remote`, `gray-matter`) stay unused until a separate decision removes them. Slice 2 adds two more validated local data files on the same pattern: optional `design` entries in case studies (feature 11) and `writing` posts (feature 12).
 - **Build-Time Validation:** `zod` — Every project, experience entry, and artifact link is parsed through a strict Zod schema at build time. Invalid URLs, missing trade-offs, or broken schemas must throw a build error immediately.
 - **Syntax Highlighting:** `shiki` (server/build-time rendering only—zero client-side JS bundle overhead for code blocks).
 

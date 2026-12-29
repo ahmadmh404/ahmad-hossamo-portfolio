@@ -16,7 +16,7 @@ const layerLabels: Record<FlowLayer, string> = {
   client: "Client",
   api: "API",
   queue: "Queue",
-  ai: "AI Worker",
+  ai: "AI",
   db: "Database",
 };
 

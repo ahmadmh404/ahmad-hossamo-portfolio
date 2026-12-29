@@ -1,56 +1,56 @@
 import type { RawExperienceEntry } from "./schema";
 
+/**
+ * Experience facts from the full-stack CV. Ids and periods are unchanged so
+ * anchors and tests keep working; role, organization, summaries and highlights
+ * follow the CV wording.
+ */
 export const rawExperienceEntries: RawExperienceEntry[] = [
   {
     id: "freelance-fullstack",
-    role: "Frontend & Full-Stack Developer",
-    organization: "Self-Employed",
+    role: "Full-Stack Developer",
+    organization: "Freelance Team",
     period: "September 2024 - Present",
     kindLabel: "Freelance",
     summary:
-      "Worked on freelance and collaborative web development projects, building and maintaining production-ready applications.",
+      "Build web applications with React, Next.js, and TypeScript in collaborative Git-based workflows, implementing REST APIs, backend logic, and data-loading strategies.",
     architecturalHighlights: [
-      "Built web applications using React, Next.js, and TypeScript",
-      "Developed responsive interfaces and reusable component-based UI systems",
-      "Integrated frontend applications with REST APIs and backend services",
-      "Implemented authentication, authorization, data management, and application workflows",
-      "Collaborated on technical requirements and translated them into functional software solutions",
-      "Worked with PostgreSQL, MongoDB, Prisma, Drizzle ORM, Node.js, and related technologies",
-      "Applied performance optimization, caching, testing, and deployment practices",
+      "Build web applications with React, Next.js, and TypeScript in collaborative environments with Git-based workflows",
+      "Implement REST API integrations, backend logic, authentication, authorization, caching, and data-loading strategies",
+      "Work with PostgreSQL, MongoDB, Prisma, Drizzle ORM, Node.js, Express, and Server Actions",
+      "Apply SSR/SSG, route-level data loading, cache invalidation, and prefetching to improve performance",
+      "Use CI/CD and Vercel; write tests with Vitest and Playwright",
     ],
     verifiedArtifactSlugs: ["meawtube", "ai-powered-job-board"],
   },
   {
     id: "highfive-cofounder",
-    role: "Co-Founder & Technical Leader",
-    organization: "Highfive Technical Solutions",
+    role: "Co-Founder & Technical Team Member",
+    organization: "HIGHFIVE",
     period: "November 2025 - October 2026",
     kindLabel: "Startup",
     summary:
-      "Co-founded a technical team focused on building software products, providing mentoring, and developing AI integrations. Contributed across product discussions, experience design, frontend development, and technical decision-making.",
+      "Co-founded a seven-person technical team building software products, AI integrations, and mentoring programs; took full development responsibility for one project and contributed to another.",
     architecturalHighlights: [
-      "Participated in product and feature definition by analyzing problems, clarifying scope, and considering user value alongside technical constraints",
-      "Translated feature requirements into user flows, experience concepts, prototypes, and frontend interfaces",
-      "Explored and presented alternative solutions, explaining their rationale and trade-offs to support collaborative product decisions",
-      "Contributed to the design and development of an educator course-building experience, restructuring a lengthy form into a section-based workspace with clearer navigation, completion indicators, and contextual guidance",
-      "Considered interaction states, save feedback, unsaved changes, and connection-failure recovery as part of the overall user experience",
-      "Worked with team members and clients to deliver software products and practical technical solutions",
+      "Contributed across frontend development, product design, and technical decisions as part of a seven-person technical team",
+      "Took part in about 15 projects and mentoring engagements, including paid client work, working directly with teammates and clients",
+      "Took full development responsibility for one project and contributed to another",
+      "Took over a partially finished Flutter application after its developer left, learned the framework, and completed the remaining development",
     ],
     verifiedArtifactSlugs: [],
   },
   {
     id: "scs-icdl-instructor",
-    role: "ICDL Course Instructor",
+    role: "Technology Instructor (ICDL)",
     organization: "Syrian Computer Society (SCS)",
     period: "June 2026 - September 2026",
     kindLabel: "Education",
     summary:
-      "Delivered the ICDL curriculum to university students and adult learners, combining structured instruction with practical exercises.",
+      "Independently deliver the full ICDL curriculum to university students and adults, designing exercises and mentoring learners on practical software and AI questions.",
     architecturalHighlights: [
-      "Independently delivered course modules and adapted explanations and exercises to learners' needs",
-      "Guided learners through practical tasks and helped them troubleshoot technical issues",
-      "Explained technical concepts and software applications in an accessible, structured way",
-      "Supported learners with questions related to software development, technology, and AI",
+      "Independently deliver the full ICDL curriculum to university students and adults",
+      "Design exercises and adapt explanations to learners' needs",
+      "Troubleshoot learners' technical problems and mentor them on practical software and AI questions",
     ],
     verifiedArtifactSlugs: [],
   },

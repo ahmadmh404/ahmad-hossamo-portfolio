@@ -31,6 +31,7 @@ export function ProjectIndexCard({ project }: ProjectIndexCardProps) {
         </div>
         <Link
           href={`/systems/${encodeURIComponent(project.slug)}`}
+          data-profile-link
           className="text-sm font-medium hover:underline"
         >
           Inspect Architecture →

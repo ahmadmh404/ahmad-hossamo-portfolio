@@ -24,6 +24,7 @@ export function CaseStudyRail({
     <div className="flex flex-col gap-6 rounded-md border border-border bg-card p-6 text-card-foreground">
       <Link
         href="/#systems"
+        data-profile-link
         className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />
@@ -53,13 +54,13 @@ export function CaseStudyRail({
       <div className="flex flex-col gap-2">
         <ArtifactLink
           artifact={caseStudy.liveDemo}
-          label="Open Live Demo"
+          label="Live demo"
           buttonAppearance
           className="bg-primary text-primary-foreground hover:bg-primary/90"
         />
         <ArtifactLink
           artifact={caseStudy.repo}
-          label="Open Repository"
+          label="Source repository"
           buttonAppearance
         />
       </div>

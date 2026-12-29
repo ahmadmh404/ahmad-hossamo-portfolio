@@ -39,15 +39,20 @@ describe("CaseStudyScreen (AC-1, AC-2, AC-3, AC-4, AC-5)", () => {
     expect(screen.queryByText("Tailwind CSS + shadcn/ui")).toBeNull();
   });
 
-  it("shows available demo and repo links for MeawTube", () => {
+  it("shows available demo and repo links for MeawTube with the fixed labels", () => {
     render(<CaseStudyScreen data={data} />);
 
-    expect(
-      screen.getByRole("link", { name: "Open Live Demo" }),
-    ).toHaveAttribute("href", "https://youtube-clone-chi-fawn.vercel.app/");
-    expect(
-      screen.getByRole("link", { name: "Open Repository" }),
-    ).toHaveAttribute("href", "https://github.com/ahmadmh404/youtube-clone/tree/main");
+    const demo = screen.getByRole("link", { name: "Live demo" });
+    expect(demo).toHaveAttribute("href", "https://youtube-clone-chi-fawn.vercel.app/");
+    expect(demo).toHaveAttribute("target", "_blank");
+    expect(demo).toHaveAttribute("rel", "noopener noreferrer");
+    const repo = screen.getByRole("link", { name: "Source repository" });
+    expect(repo).toHaveAttribute(
+      "href",
+      "https://github.com/ahmadmh404/youtube-clone/tree/main",
+    );
+    expect(repo).toHaveAttribute("target", "_blank");
+    expect(repo).toHaveAttribute("rel", "noopener noreferrer");
   });
 
   it("uses the profile handle for the top bar and renders a copy email button", () => {

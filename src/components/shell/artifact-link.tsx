@@ -3,9 +3,13 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import type { ArtifactLink as ArtifactLinkType } from "@/types";
 
+// Fixed, honest labels from spec 0004 AC-2. No Resume label exists here; the
+// resume is an internal page link supplied by the screens that show it.
+export type ArtifactLabel = "Live demo" | "Source repository" | "GitHub" | "LinkedIn";
+
 interface ArtifactLinkProps {
   artifact: ArtifactLinkType;
-  label: string;
+  label: ArtifactLabel;
   className?: string;
   /** Optional button appearance for rail actions. Default look is unchanged. */
   buttonAppearance?: boolean;
@@ -32,6 +36,7 @@ export function ArtifactLink({
       return (
         <Button
           asChild
+          variant="outline"
           className={cn("h-9 justify-center gap-2", className)}
         >
           <a href={url} target="_blank" rel="noopener noreferrer">
@@ -41,9 +46,16 @@ export function ArtifactLink({
       );
     }
 
-    return <a href={url} target="_blank" rel="noopener noreferrer" className={cn(shared, className)}>
-      {label}
-    </a>;
+    return (
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={cn(shared, className)}
+      >
+        {label}
+      </a>
+    );
   }
 
   const badgeText =
